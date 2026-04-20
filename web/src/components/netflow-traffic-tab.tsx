@@ -10,7 +10,6 @@ import {
   Bullseye,
   EmptyState,
   EmptyStateBody,
-  EmptyStateHeader,
   EmptyStateVariant,
   PageSection,
   Spinner
@@ -287,9 +286,8 @@ export const NetflowTrafficTab: React.FC<NetflowTrafficTabProps> = ({ match, obj
     );
   } else {
     return (
-      <PageSection id="pageSection" data-test="tab-page-section">
-        <EmptyState data-test="error-state" variant={EmptyStateVariant.sm}>
-          <EmptyStateHeader titleText={t('Kind not managed')} headingLevel="h2" />
+      <PageSection hasBodyWrapper={false} id="pageSection" data-test="tab-page-section">
+        <EmptyState  headingLevel="h2"   titleText={t('Kind not managed')} data-test="error-state" variant={EmptyStateVariant.sm}>
           <EmptyStateBody>{obj?.kind}</EmptyStateBody>
         </EmptyState>
       </PageSection>

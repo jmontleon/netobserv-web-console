@@ -1,4 +1,4 @@
-import { Switch, Text, TextVariants, Tooltip } from '@patternfly/react-core';
+import { Switch, Content, ContentVariants, Tooltip } from '@patternfly/react-core';
 import { InfoAltIcon } from '@patternfly/react-icons';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -36,9 +36,9 @@ export const OverviewDisplayOptions: React.FC<OverviewDisplayOptionsProps> = ({
       <div className="pf-v5-c-menu__group">
         <Tooltip content={t('The level of details represented.')}>
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Scope')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         <div className="display-dropdown-padding">
@@ -54,9 +54,9 @@ export const OverviewDisplayOptions: React.FC<OverviewDisplayOptionsProps> = ({
       <div className="pf-v5-c-menu__group">
         <Tooltip content={t('Long labels can reduce visibility.')}>
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Truncate labels')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         <div className="display-dropdown-padding">

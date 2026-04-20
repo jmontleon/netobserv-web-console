@@ -3,9 +3,8 @@ import {
   Alert,
   AlertActionCloseButton,
   AlertActionLink,
-  Text,
-  TextContent,
-  TextVariants
+  Content,
+  ContentVariants
 } from '@patternfly/react-core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -44,9 +43,9 @@ export const AlertBanner: React.FC<AlertBannerProps> = ({ rule, onDelete }) => {
           </React.Fragment>
         }
       >
-        <TextContent>
-          <Text component={TextVariants.p}>{!!rule.annotations.description ? rule.annotations.description : ''}</Text>
-        </TextContent>
+        <Content>
+          <Content component={ContentVariants.p}>{!!rule.annotations.description ? rule.annotations.description : ''}</Content>
+        </Content>
       </Alert>
     </div>
   );

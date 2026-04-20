@@ -1,4 +1,4 @@
-import { Checkbox, Radio, Text, TextVariants, Tooltip } from '@patternfly/react-core';
+import { Checkbox, Radio, Content, ContentVariants, Tooltip } from '@patternfly/react-core';
 import { InfoAltIcon } from '@patternfly/react-icons';
 import * as _ from 'lodash';
 import * as React from 'react';
@@ -32,9 +32,9 @@ export const TableDisplayOptions: React.FC<TableDisplayOptionsProps> = ({
       <div className="pf-v5-c-menu__group">
         <Tooltip content={t('Force table rows to specific sizing.')}>
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Row size')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         {_.map(sizeOptions, (name, key) => {
@@ -63,9 +63,9 @@ export const TableDisplayOptions: React.FC<TableDisplayOptionsProps> = ({
           )}
         >
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Duplicated flows')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         <label className="display-dropdown-padding pf-v5-c-menu__menu-item">

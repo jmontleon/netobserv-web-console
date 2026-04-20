@@ -1,10 +1,10 @@
 import {
   Brand,
   Masthead,
-  MastheadBrand,
+  MastheadLogo,
   MastheadContent,
   MastheadMain,
-  MastheadToggle,
+  MastheadToggle, MastheadBrand,
   PageToggleButton,
   ToggleGroup,
   ToggleGroupItem,
@@ -12,7 +12,7 @@ import {
   ToolbarContent,
   ToolbarItem
 } from '@patternfly/react-core';
-import { BarsIcon } from '@patternfly/react-icons';
+
 import React from 'react';
 
 export const Header: React.FunctionComponent<{
@@ -35,21 +35,21 @@ export const Header: React.FunctionComponent<{
 
   return (
     <Masthead>
-      <MastheadToggle>
-        <PageToggleButton
+      
+      <MastheadMain><MastheadToggle>
+        <PageToggleButton isHamburgerButton
           variant="plain"
           aria-label="Global navigation"
           isSidebarOpen={isSidebarOpen}
           onSidebarToggle={onSidebarToggle}
           id="nav-toggle"
         >
-          <BarsIcon />
+          
         </PageToggleButton>
       </MastheadToggle>
-      <MastheadMain>
-        <MastheadBrand>
+        <MastheadBrand data-codemods><MastheadLogo data-codemods>
           <Brand src={'/assets/netobserv.svg'} widths={{ default: '40px' }} alt="NetObserv Logo" />
-        </MastheadBrand>
+        </MastheadLogo></MastheadBrand>
       </MastheadMain>
       <MastheadContent>
         <Toolbar id="vertical-toolbar">
@@ -59,7 +59,7 @@ export const Header: React.FunctionComponent<{
                 NetObserv
               </a>
             </ToolbarItem>
-            <ToolbarItem align={{ default: 'alignRight' }}>
+            <ToolbarItem align={{ default: "alignEnd" }}>
               <ToggleGroup>
                 <ToggleGroupItem text="Light" isSelected={!isDark} onClick={() => onThemeSelect(false)} />
                 <ToggleGroupItem text="Dark" isSelected={isDark} onClick={() => onThemeSelect(true)} />

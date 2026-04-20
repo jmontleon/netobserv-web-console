@@ -1,23 +1,24 @@
 import {
-  Button,
-  DataList,
-  DataListCell,
-  DataListCheck,
-  DataListControl,
-  DataListDragButton,
-  DataListItem,
-  DataListItemCells,
-  DataListItemRow,
-  DragDrop,
-  Draggable,
-  Droppable,
-  Flex,
-  FlexItem,
-  Text,
-  TextContent,
-  TextVariants,
-  Tooltip
+	Button,
+	DataList,
+	DataListCell,
+	DataListCheck,
+	DataListControl,
+	DataListDragButton,
+	DataListItem,
+	DataListItemCells,
+	DataListItemRow,
+	Flex,
+	FlexItem,
+	Content,
+	ContentVariants,
+	Tooltip
 } from '@patternfly/react-core';
+import {
+	DragDrop,
+	Draggable,
+	Droppable
+} from '@patternfly/react-core/deprecated';
 import * as _ from 'lodash';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -201,12 +202,12 @@ export const ColumnsModal: React.FC<ColumnsModalProps> = ({
       onClose={onClose}
       description={
         <>
-          <TextContent>
-            <Text component={TextVariants.p}>
+          <Content>
+            <Content component={ContentVariants.p}>
               {t('Selected columns will appear in the table.')}&nbsp;
               {t('Click and drag the items to reorder the columns in the table.')}
-            </Text>
-          </TextContent>
+            </Content>
+          </Content>
           <Flex className="popup-header-margin">
             <FlexItem flex={{ default: 'flex_4' }}>
               <Flex className="flex-gap">
@@ -219,7 +220,7 @@ export const ColumnsModal: React.FC<ColumnsModalProps> = ({
                         filterKeys.includes(key) ? 'selected' : 'unselected'
                       } buttonless gap pointer`}
                     >
-                      <Text component={TextVariants.p}>{key}</Text>
+                      <Content component={ContentVariants.p}>{key}</Content>
                     </FlexItem>
                   );
                 })}

@@ -2,10 +2,8 @@ import {
   Bullseye,
   EmptyState,
   EmptyStateBody,
-  EmptyStateHeader,
-  EmptyStateIcon,
-  Text,
-  TextVariants
+  Content,
+  ContentVariants
 } from '@patternfly/react-core';
 import { ExclamationCircleIcon, ExclamationTriangleIcon } from '@patternfly/react-icons';
 import * as React from 'react';
@@ -29,17 +27,12 @@ export const PanelErrorIndicator: React.FC<PanelErrorIndicatorProps> = ({ error,
 
   return (
     <Bullseye className="panel-error-indicator">
-      <EmptyState>
-        <EmptyStateHeader
-          titleText={t('Failed to load {{metric}}', { metric: metricType || t('metric') })}
-          headingLevel="h3"
-          icon={<EmptyStateIcon icon={isCritical ? ExclamationCircleIcon : ExclamationTriangleIcon} />}
-        />
+      <EmptyState  headingLevel="h3" icon={isCritical ? ExclamationCircleIcon : ExclamationTriangleIcon}  titleText={t('Failed to load {{metric}}', { metric: metricType || t('metric') })}>
         {showDetails && (
           <EmptyStateBody className="panel-error-body">
-            <Text component={TextVariants.p} className="panel-error-message">
+            <Content component={ContentVariants.p} className="panel-error-message">
               {String(error)}
-            </Text>
+            </Content>
             {typeof error !== 'string' && <ErrorSuggestions error={error} />}
           </EmptyStateBody>
         )}

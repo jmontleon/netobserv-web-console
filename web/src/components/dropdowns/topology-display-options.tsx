@@ -1,4 +1,4 @@
-import { Checkbox, Flex, FlexItem, Switch, Text, TextVariants, Tooltip } from '@patternfly/react-core';
+import { Checkbox, Flex, FlexItem, Switch, Content, ContentVariants, Tooltip } from '@patternfly/react-core';
 import { InfoAltIcon } from '@patternfly/react-icons';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -69,9 +69,9 @@ export const TopologyDisplayOptions: React.FC<TopologyDisplayOptionsProps> = ({
       <div className="pf-v5-c-menu__group">
         <Tooltip content={t('Measurement to show as edge labels.')}>
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Edge labels')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         <div className="display-dropdown-padding">
@@ -100,9 +100,9 @@ export const TopologyDisplayOptions: React.FC<TopologyDisplayOptionsProps> = ({
       <div className="pf-v5-c-menu__group">
         <Tooltip content={t('The level of details represented.')}>
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Scope')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         <div className="display-dropdown-padding">
@@ -118,9 +118,9 @@ export const TopologyDisplayOptions: React.FC<TopologyDisplayOptionsProps> = ({
       <div className="pf-v5-c-menu__group">
         <Tooltip content={t('Grouping items helps to better understand ownership.')}>
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Groups')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         <div className="display-dropdown-padding">
@@ -137,9 +137,9 @@ export const TopologyDisplayOptions: React.FC<TopologyDisplayOptionsProps> = ({
       <div className="pf-v5-c-menu__group">
         <Tooltip content={t('The way in which topology items are arranged.')}>
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Layout')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         <div className="display-dropdown-padding">
@@ -149,9 +149,9 @@ export const TopologyDisplayOptions: React.FC<TopologyDisplayOptionsProps> = ({
       <div className="pf-v5-c-menu__group">
         <Tooltip content={t('Various options to show / hide view details.')}>
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Show')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         <div className="display-dropdown-padding">
@@ -205,9 +205,9 @@ export const TopologyDisplayOptions: React.FC<TopologyDisplayOptionsProps> = ({
       <div className="pf-v5-c-menu__group">
         <Tooltip content={t('Long labels can reduce visibility.')}>
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Truncate labels')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         <div className="display-dropdown-padding">

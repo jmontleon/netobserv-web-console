@@ -131,7 +131,7 @@ export const App: React.FunctionComponent<{ endUser?: boolean }> = ({ endUser })
 
   const withContext = (content: JSX.Element, name: string) => {
     return (
-      <PageSection id="netobservPageSection" className={`tab ${isDark ? 'dark' : 'light'}`}>
+      <PageSection hasBodyWrapper={false} id="netobservPageSection" className={`tab ${isDark ? 'dark' : 'light'}`}>
         <div style={{ padding: '1rem' }}>
           <Title headingLevel="h1">{`${name} example`}</Title>
         </div>
@@ -152,7 +152,7 @@ export const App: React.FunctionComponent<{ endUser?: boolean }> = ({ endUser })
   return (
     <BrowserRouter>
       <Page
-        header={
+        masthead={
           <Header isDark={isDark} setDark={setDark} isSidebarOpen={isSidebarOpen} onSidebarToggle={onSidebarToggle} />
         }
         sidebar={

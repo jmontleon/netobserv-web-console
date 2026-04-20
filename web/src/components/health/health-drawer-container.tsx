@@ -7,12 +7,9 @@ import {
   DrawerHead,
   DrawerPanelContent,
   EmptyState,
-  EmptyStateHeader,
-  EmptyStateIcon,
   Gallery,
-  Text,
-  TextContent,
-  TextVariants
+  Content,
+  ContentVariants
 } from '@patternfly/react-core';
 import { CheckCircleIcon } from '@patternfly/react-icons';
 import * as React from 'react';
@@ -71,18 +68,13 @@ export const HealthDrawerContainer: React.FC<HealthDrawerContainerProps> = ({ ti
           }
         >
           <DrawerContentBody>
-            <TextContent>
-              <Text component={TextVariants.h3}>{title}</Text>
-            </TextContent>
+            <Content>
+              <Content component={ContentVariants.h3}>{title}</Content>
+            </Content>
             {!hasAnyViolations && (
               <Bullseye>
-                <EmptyState>
-                  <EmptyStateHeader
-                    titleText={t('No violations found')}
-                    headingLevel="h2"
-                    icon={<EmptyStateIcon icon={CheckCircleIcon} />}
-                  />
-                </EmptyState>
+                <EmptyState  headingLevel="h2" icon={CheckCircleIcon}  titleText={t('No violations found')}>
+                  </EmptyState>
               </Bullseye>
             )}
             {hasAnyViolations && (

@@ -1,4 +1,4 @@
-import { Radio, Text, TextVariants, Tooltip } from '@patternfly/react-core';
+import { Radio, Content, ContentVariants, Tooltip } from '@patternfly/react-core';
 import { InfoAltIcon } from '@patternfly/react-icons';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -88,9 +88,9 @@ export const QueryOptionsPanel: React.FC<QueryOptionsProps> = ({
           )}
         >
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Log type')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         {recordTypeOptions.map(opt => {
@@ -139,9 +139,9 @@ export const QueryOptionsPanel: React.FC<QueryOptionsProps> = ({
           )}
         >
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Datasource')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         {dataSourceOptions.map(opt => {
@@ -200,9 +200,9 @@ export const QueryOptionsPanel: React.FC<QueryOptionsProps> = ({
           }
         >
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Drops filter')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         {packetLossOptions.map(opt => {
@@ -249,9 +249,9 @@ export const QueryOptionsPanel: React.FC<QueryOptionsProps> = ({
           }
         >
           <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {useTopK ? t('Top / Bottom') : t('Limit')} <InfoAltIcon />
-            </Text>
+            </Content>
           </div>
         </Tooltip>
         {values.map(l => (

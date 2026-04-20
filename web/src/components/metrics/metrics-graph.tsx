@@ -1,16 +1,16 @@
 import {
-  Chart,
-  ChartArea,
-  ChartAxis,
-  ChartBar,
-  ChartGroup,
-  ChartLabel,
-  ChartLegend,
-  ChartLine,
-  ChartScatter,
-  ChartStack,
-  ChartThemeColor
-} from '@patternfly/react-charts';
+	Chart,
+	ChartArea,
+	ChartAxis,
+	ChartBar,
+	ChartGroup,
+	ChartLabel,
+	ChartLegend,
+	ChartLine,
+	ChartScatter,
+	ChartStack,
+	ChartThemeColor
+} from '@patternfly/react-charts/victory';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { GenericMetric, NamedMetric } from '../../api/loki';
