@@ -1,4 +1,4 @@
-import { Dropdown, DropdownItem, MenuToggle, MenuToggleElement, Tooltip } from '@patternfly/react-core';
+import { Dropdown, DropdownItem, DropdownList, MenuToggle, MenuToggleElement, Tooltip } from '@patternfly/react-core';
 import * as _ from 'lodash';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -89,11 +89,13 @@ export const TimeRangeDropdown: React.FC<TimeRangeDropdownProps> = ({ id, range,
           </MenuToggle>
         )}
       >
-        {_.map(timeRangeOptions, (name, key) => (
-          <DropdownItem data-test={key} id={key} component="button" key={key} onClick={() => onChange(key)}>
-            {name}
-          </DropdownItem>
-        ))}
+        <DropdownList>
+          {_.map(timeRangeOptions, (name, key) => (
+            <DropdownItem data-test={key} id={key} component="button" key={key} onClick={() => onChange(key)}>
+              {name}
+            </DropdownItem>
+          ))}
+        </DropdownList>
       </Dropdown>
     </Tooltip>
   );

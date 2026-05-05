@@ -1,14 +1,15 @@
 import {
   Checkbox,
+  Content,
   Divider,
   Dropdown,
   DropdownGroup,
   DropdownItem,
+  DropdownList,
   MenuToggle,
   MenuToggleElement,
   Radio,
-  Text,
-  TextVariants,
+  ContentVariants,
   Tooltip
 } from '@patternfly/react-core';
 import { EllipsisVIcon } from '@patternfly/react-icons';
@@ -128,52 +129,54 @@ export const PanelKebab: React.FC<PanelKebabProps> = ({ id, options, setOptions,
     return (
       <div key={`${id}-graph-type`}>
         <DropdownGroup label={t('Graph type')}>
-          {options!.graph!.options.includes('donut') && (
-            <DropdownItem>
-              {
+          <DropdownList>
+            {options!.graph!.options.includes('donut') && (
+              <DropdownItem>
+                {
+                  <Radio
+                    isChecked={!options.graph || options.graph.type === 'donut'}
+                    name="graph-donut"
+                    onChange={() => setGraph('donut')}
+                    label={t('Donut')}
+                    id="graph-donut"
+                  />
+                }
+              </DropdownItem>
+            )}
+            {options!.graph!.options.includes('bar') && (
+              <DropdownItem>
                 <Radio
-                  isChecked={!options.graph || options.graph.type === 'donut'}
-                  name="graph-donut"
-                  onChange={() => setGraph('donut')}
-                  label={t('Donut')}
-                  id="graph-donut"
+                  isChecked={options.graph.type === 'bar'}
+                  name="graph-bar"
+                  onChange={() => setGraph('bar')}
+                  label={t('Bars')}
+                  id="graph-bar"
                 />
-              }
-            </DropdownItem>
-          )}
-          {options!.graph!.options.includes('bar') && (
-            <DropdownItem>
-              <Radio
-                isChecked={options.graph.type === 'bar'}
-                name="graph-bar"
-                onChange={() => setGraph('bar')}
-                label={t('Bars')}
-                id="graph-bar"
-              />
-            </DropdownItem>
-          )}
-          {options!.graph!.options.includes('line') && (
-            <DropdownItem>
-              <Radio
-                isChecked={options.graph.type === 'line'}
-                name="graph-line"
-                onChange={() => setGraph('line')}
-                label={t('Lines')}
-                id="graph-line"
-              />
-            </DropdownItem>
-          )}
-          {options!.graph!.options.includes('bar_line') && (
-            <DropdownItem>
-              <Radio
-                isChecked={options.graph.type === 'bar_line'}
-                name="graph-bar-line"
-                onChange={() => setGraph('bar_line')}
-                label={t('Bars and lines')}
-                id="graph-bar-line"
-              />
-            </DropdownItem>
-          )}
+              </DropdownItem>
+            )}
+            {options!.graph!.options.includes('line') && (
+              <DropdownItem>
+                <Radio
+                  isChecked={options.graph.type === 'line'}
+                  name="graph-line"
+                  onChange={() => setGraph('line')}
+                  label={t('Lines')}
+                  id="graph-line"
+                />
+              </DropdownItem>
+            )}
+            {options!.graph!.options.includes('bar_line') && (
+              <DropdownItem>
+                <Radio
+                  isChecked={options.graph.type === 'bar_line'}
+                  name="graph-bar-line"
+                  onChange={() => setGraph('bar_line')}
+                  label={t('Bars and lines')}
+                  id="graph-bar-line"
+                />
+              </DropdownItem>
+            )}
+          </DropdownList>
         </DropdownGroup>
         <Divider key="first-divider" component="li" />
       </div>
@@ -191,12 +194,12 @@ export const PanelKebab: React.FC<PanelKebabProps> = ({ id, options, setOptions,
       <DropdownItem key={`${id}-show-internal`}>
         <Tooltip
           content={
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t(
                 // eslint-disable-next-line max-len
                 'Show scope-internal traffic, depending on the selected scope (e.g. node-internal traffic, namespace-internal traffic)'
               )}
-            </Text>
+            </Content>
           }
         >
           <Checkbox
@@ -216,9 +219,9 @@ export const PanelKebab: React.FC<PanelKebabProps> = ({ id, options, setOptions,
       <DropdownItem key={`${id}-show-out-of-scope`}>
         <Tooltip
           content={
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Show out of scope traffic (e.g. host-network traffic when scope is different from "Node")')}
-            </Text>
+            </Content>
           }
         >
           <Checkbox
@@ -240,7 +243,7 @@ export const PanelKebab: React.FC<PanelKebabProps> = ({ id, options, setOptions,
         items.push(
           <DropdownItem key={`${id}-show-others`}>
             <Tooltip
-              content={<Text component={TextVariants.p}>{t('Show other traffic grouped in a separate series')}</Text>}
+              content={<Content component={ContentVariants.p}>{t('Show other traffic grouped in a separate series')}</Content>}
             >
               <Checkbox
                 id={`${id}-show-others`}
@@ -258,7 +261,7 @@ export const PanelKebab: React.FC<PanelKebabProps> = ({ id, options, setOptions,
         items.push(
           <DropdownItem key={`${id}-last`}>
             <Tooltip
-              content={<Text component={TextVariants.p}>{t('Show latest metrics of the selected timerange.')}</Text>}
+              content={<Content component={ContentVariants.p}>{t('Show latest metrics of the selected timerange.')}</Content>}
             >
               <Checkbox
                 id={`${id}-last`}
@@ -278,7 +281,7 @@ export const PanelKebab: React.FC<PanelKebabProps> = ({ id, options, setOptions,
       if (options?.showTop !== undefined) {
         items.push(
           <DropdownItem key={`${id}-show-top`}>
-            <Tooltip content={<Text component={TextVariants.p}>{t('Show top traffic for the selected filters')}</Text>}>
+            <Tooltip content={<Content component={ContentVariants.p}>{t('Show top traffic for the selected filters')}</Content>}>
               <Checkbox
                 id={`${id}-show-top`}
                 isChecked={options.showTop}
@@ -294,7 +297,7 @@ export const PanelKebab: React.FC<PanelKebabProps> = ({ id, options, setOptions,
       if (options?.showApp !== undefined) {
         items.push(
           <DropdownItem key={`${id}-show-app`}>
-            <Tooltip content={<Text component={TextVariants.p}>{t('Show overall for the selected filters')}</Text>}>
+            <Tooltip content={<Content component={ContentVariants.p}>{t('Show overall for the selected filters')}</Content>}>
               <Checkbox
                 id={`${id}-show-app`}
                 isChecked={options.showApp.value}
@@ -310,7 +313,7 @@ export const PanelKebab: React.FC<PanelKebabProps> = ({ id, options, setOptions,
           items.push(
             <DropdownItem key={`${id}-show-app-drop`}>
               <Tooltip
-                content={<Text component={TextVariants.p}>{t('Show overall dropped for the selected filters')}</Text>}
+                content={<Content component={ContentVariants.p}>{t('Show overall dropped for the selected filters')}</Content>}
               >
                 <Checkbox
                   id={`${id}-show-app-drop`}
@@ -331,7 +334,7 @@ export const PanelKebab: React.FC<PanelKebabProps> = ({ id, options, setOptions,
     items.push(
       <DropdownItem key={`${id}-show-noerror`}>
         <Tooltip
-          content={<Text component={TextVariants.p}>{t('Show NoError responses grouped in a separate series')}</Text>}
+          content={<Content component={ContentVariants.p}>{t('Show NoError responses grouped in a separate series')}</Content>}
         >
           <Checkbox
             id={`${id}-show-noerror`}
@@ -373,7 +376,7 @@ export const PanelKebab: React.FC<PanelKebabProps> = ({ id, options, setOptions,
         )}
         isOpen={showOptions}
         popperProps={{
-          position: 'right'
+          placement: 'bottom-end'
         }}
       >
         {items}

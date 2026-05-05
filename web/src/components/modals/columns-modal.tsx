@@ -13,9 +13,9 @@ import {
   Droppable,
   Flex,
   FlexItem,
-  Text,
-  TextContent,
-  TextVariants,
+  Content,
+  ContentVariants,
+  ModalBody,
   Tooltip
 } from '@patternfly/react-core';
 import * as _ from 'lodash';
@@ -201,12 +201,12 @@ export const ColumnsModal: React.FC<ColumnsModalProps> = ({
       onClose={onClose}
       description={
         <>
-          <TextContent>
-            <Text component={TextVariants.p}>
+          <Content>
+            <Content component={ContentVariants.p}>
               {t('Selected columns will appear in the table.')}&nbsp;
               {t('Click and drag the items to reorder the columns in the table.')}
-            </Text>
-          </TextContent>
+            </Content>
+          </Content>
           <Flex className="popup-header-margin">
             <FlexItem flex={{ default: 'flex_4' }}>
               <Flex className="flex-gap">
@@ -219,7 +219,7 @@ export const ColumnsModal: React.FC<ColumnsModalProps> = ({
                         filterKeys.includes(key) ? 'selected' : 'unselected'
                       } buttonless gap pointer`}
                     >
-                      <Text component={TextVariants.p}>{key}</Text>
+                      <Content component={ContentVariants.p}>{key}</Content>
                     </FlexItem>
                   );
                 })}
@@ -263,61 +263,63 @@ export const ColumnsModal: React.FC<ColumnsModalProps> = ({
         </>
       }
     >
-      <div className="co-m-form-row" id="drag-drop-container">
-        <DragDrop onDrop={onListDrop}>
-          <Droppable hasNoWrapper zone={COLUMNS_DRAG_ZONE} droppableId="columns-list">
-            <DataList
-              aria-label="Table column management"
-              data-test="table-column-management"
-              id="table-column-management"
-              className="centered-list"
-              isCompact
-            >
-              {filteredColumns().map(column => {
-                const rowLabelId = `table-column-management-item-${column.id}`;
-                return (
-                  <Draggable key={column.id} hasNoWrapper>
-                    <DataListItem aria-labelledby={rowLabelId} id={`table-column-management-row-${column.id}`}>
-                      <DataListItemRow>
-                        <DataListControl className="netobserv-data-list-control">
-                          <DataListDragButton
-                            aria-label={t('Reorder column')}
-                            aria-labelledby={rowLabelId}
-                            aria-describedby={dragDescriptionId}
-                            aria-pressed={false}
+      <ModalBody>
+        <div className="co-m-form-row" id="drag-drop-container">
+          <DragDrop onDrop={onListDrop}>
+            <Droppable hasNoWrapper zone={COLUMNS_DRAG_ZONE} droppableId="columns-list">
+              <DataList
+                aria-label="Table column management"
+                data-test="table-column-management"
+                id="table-column-management"
+                className="centered-list"
+                isCompact
+              >
+                {filteredColumns().map(column => {
+                  const rowLabelId = `table-column-management-item-${column.id}`;
+                  return (
+                    <Draggable key={column.id} hasNoWrapper>
+                      <DataListItem aria-labelledby={rowLabelId} id={`table-column-management-row-${column.id}`}>
+                        <DataListItemRow>
+                          <DataListControl className="netobserv-data-list-control">
+                            <DataListDragButton
+                              aria-label={t('Reorder column')}
+                              aria-labelledby={rowLabelId}
+                              aria-describedby={dragDescriptionId}
+                              aria-pressed={false}
+                            />
+                            <DataListCheck
+                              aria-labelledby={rowLabelId}
+                              isChecked={column.isSelected}
+                              id={column.id}
+                              onChange={onCheck}
+                              otherControls
+                            />
+                          </DataListControl>
+                          <DataListItemCells
+                            dataListCells={[
+                              <DataListCell key={`data-list-cell-${column.id}`} className="center">
+                                <label htmlFor={column.id} id={rowLabelId}>
+                                  {getFullColumnName(column)}
+                                </label>
+                              </DataListCell>
+                            ]}
                           />
-                          <DataListCheck
-                            aria-labelledby={rowLabelId}
-                            isChecked={column.isSelected}
-                            id={column.id}
-                            onChange={onCheck}
-                            otherControls
-                          />
-                        </DataListControl>
-                        <DataListItemCells
-                          dataListCells={[
-                            <DataListCell key={`data-list-cell-${column.id}`} className="center">
-                              <label htmlFor={column.id} id={rowLabelId}>
-                                {getFullColumnName(column)}
-                              </label>
-                            </DataListCell>
-                          ]}
-                        />
-                      </DataListItemRow>
-                    </DataListItem>
-                  </Draggable>
-                );
-              })}
-            </DataList>
-          </Droppable>
-          <div className="pf-v5-screen-reader" id={dragDescriptionId}>
-            {t(
-              // eslint-disable-next-line max-len
-              'Press space or enter to begin dragging, and use the arrow keys to navigate up or down. Press enter to confirm the drag, or any other key to cancel the drag operation.'
-            )}
-          </div>
-        </DragDrop>
-      </div>
+                        </DataListItemRow>
+                      </DataListItem>
+                    </Draggable>
+                  );
+                })}
+              </DataList>
+            </Droppable>
+            <div className="pf-v6-screen-reader" id={dragDescriptionId}>
+              {t(
+                // eslint-disable-next-line max-len
+                'Press space or enter to begin dragging, and use the arrow keys to navigate up or down. Press enter to confirm the drag, or any other key to cancel the drag operation.'
+              )}
+            </div>
+          </DragDrop>
+        </div>
+      </ModalBody>
     </Modal>
   );
 };

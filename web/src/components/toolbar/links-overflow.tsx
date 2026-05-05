@@ -2,12 +2,11 @@ import {
   Button,
   Dropdown,
   DropdownItem,
+  DropdownList,
   MenuToggle,
   MenuToggleElement,
   OverflowMenu,
-  OverflowMenuContent,
   OverflowMenuControl,
-  OverflowMenuGroup,
   OverflowMenuItem
 } from '@patternfly/react-core';
 import { EllipsisVIcon } from '@patternfly/react-icons';
@@ -57,26 +56,22 @@ export const LinksOverflow: React.FC<LinksOverflowProps> = ({ id, items, text })
 
   return (
     <OverflowMenu breakpoint="2xl">
-      <OverflowMenuContent isPersistent>
-        <OverflowMenuGroup groupType="button" isPersistent className="toolbar-group flex-start">
-          {enabledItems.map(item => (
-            <OverflowMenuItem key={item.id}>
-              <MaybeTooltip content={item.tooltip}>
-                <Button
-                  data-test={item.id + '-button'}
-                  id={item.id + '-button'}
-                  variant="link"
-                  className="overflow-button"
-                  icon={item.icon}
-                  onClick={item.onClick}
-                >
-                  {item.label}
-                </Button>
-              </MaybeTooltip>
-            </OverflowMenuItem>
-          ))}
-        </OverflowMenuGroup>
-      </OverflowMenuContent>
+      {enabledItems.map(item => (
+        <OverflowMenuItem key={item.id}>
+          <MaybeTooltip content={item.tooltip}>
+            <Button
+              data-test={item.id + '-button'}
+              id={item.id + '-button'}
+              variant="link"
+              className="overflow-button"
+              icon={item.icon}
+              onClick={item.onClick}
+            >
+              {item.label}
+            </Button>
+          </MaybeTooltip>
+        </OverflowMenuItem>
+      ))}
       <OverflowMenuControl className="flex-start">
         <Dropdown
           data-test={id + '-dropdown'}
@@ -101,11 +96,13 @@ export const LinksOverflow: React.FC<LinksOverflowProps> = ({ id, items, text })
             </MenuToggle>
           )}
         >
-          {enabledItems.map(item => (
-            <DropdownItem key={item.id} onClick={item.onClick} data-test={item.id + '-button'}>
-              {item.label}
-            </DropdownItem>
-          ))}
+          <DropdownList>
+            {enabledItems.map(item => (
+              <DropdownItem key={item.id} onClick={item.onClick} data-test={item.id + '-button'}>
+                {item.label}
+              </DropdownItem>
+            ))}
+          </DropdownList>
         </Dropdown>
       </OverflowMenuControl>
     </OverflowMenu>

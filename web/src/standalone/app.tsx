@@ -152,7 +152,7 @@ export const App: React.FunctionComponent<{ endUser?: boolean }> = ({ endUser })
   return (
     <BrowserRouter>
       <Page
-        header={
+        masthead={
           <Header isDark={isDark} setDark={setDark} isSidebarOpen={isSidebarOpen} onSidebarToggle={onSidebarToggle} />
         }
         sidebar={

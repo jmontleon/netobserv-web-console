@@ -13,9 +13,9 @@ import {
   Droppable,
   Flex,
   FlexItem,
-  Text,
-  TextContent,
-  TextVariants,
+  Content,
+  ContentVariants,
+  ModalBody,
   Tooltip
 } from '@patternfly/react-core';
 import * as _ from 'lodash';
@@ -218,12 +218,12 @@ export const OverviewPanelsModal: React.FC<OverviewPanelsModalProps> = ({
       onClose={() => onClose()}
       description={
         <>
-          <TextContent>
-            <Text component={TextVariants.p}>
+          <Content>
+            <Content component={ContentVariants.p}>
               {t('Selected panels will appear in the overview tab.')}&nbsp;
               {t('Click and drag the items to reorder the panels in the overview tab.')}
-            </Text>
-          </TextContent>
+            </Content>
+          </Content>
           <Flex className="popup-header-margin">
             <FlexItem flex={{ default: 'flex_4' }}>
               <Flex className="flex-gap">
@@ -236,7 +236,7 @@ export const OverviewPanelsModal: React.FC<OverviewPanelsModalProps> = ({
                         filterKeys.includes(key) ? 'selected' : 'unselected'
                       } buttonless gap pointer`}
                     >
-                      <Text component={TextVariants.p}>{key}</Text>
+                      <Content component={ContentVariants.p}>{key}</Content>
                     </FlexItem>
                   );
                 })}
@@ -280,62 +280,64 @@ export const OverviewPanelsModal: React.FC<OverviewPanelsModalProps> = ({
         </>
       }
     >
-      <div className="co-m-form-row" id="drag-drop-container-overview">
-        <DragDrop onDrop={onListDrop}>
-          <Droppable hasNoWrapper zone={PANELS_DRAG_ZONE} droppableId="overview-panels-list">
-            <DataList
-              aria-label="Overview panel management"
-              data-test="overview-panel-management"
-              id="overview-panel-management"
-              isCompact
-            >
-              {filteredPanels().map(panel => {
-                const info = getOverviewPanelInfo(t, panel.id, undefined, flowOrConversation);
-                const rowLabelId = `overview-panel-management-item-${panel.id}`;
-                return (
-                  <Draggable key={panel.id} hasNoWrapper>
-                    <DataListItem aria-labelledby={rowLabelId} id={`overview-panel-management-row-${panel.id}`}>
-                      <DataListItemRow>
-                        <DataListControl className="netobserv-data-list-control">
-                          <DataListDragButton
-                            aria-label={t('Reorder panel')}
-                            aria-labelledby={rowLabelId}
-                            aria-describedby={dragDescriptionId}
-                            aria-pressed={false}
+      <ModalBody>
+        <div className="co-m-form-row" id="drag-drop-container-overview">
+          <DragDrop onDrop={onListDrop}>
+            <Droppable hasNoWrapper zone={PANELS_DRAG_ZONE} droppableId="overview-panels-list">
+              <DataList
+                aria-label="Overview panel management"
+                data-test="overview-panel-management"
+                id="overview-panel-management"
+                isCompact
+              >
+                {filteredPanels().map(panel => {
+                  const info = getOverviewPanelInfo(t, panel.id, undefined, flowOrConversation);
+                  const rowLabelId = `overview-panel-management-item-${panel.id}`;
+                  return (
+                    <Draggable key={panel.id} hasNoWrapper>
+                      <DataListItem aria-labelledby={rowLabelId} id={`overview-panel-management-row-${panel.id}`}>
+                        <DataListItemRow>
+                          <DataListControl className="netobserv-data-list-control">
+                            <DataListDragButton
+                              aria-label={t('Reorder panel')}
+                              aria-labelledby={rowLabelId}
+                              aria-describedby={dragDescriptionId}
+                              aria-pressed={false}
+                            />
+                            <DataListCheck
+                              aria-labelledby={rowLabelId}
+                              isChecked={panel.isSelected}
+                              id={panel.id}
+                              onChange={onCheck}
+                              otherControls
+                            />
+                          </DataListControl>
+                          <DataListItemCells
+                            dataListCells={[
+                              <DataListCell key={`data-list-cell-${panel.id}`}>
+                                <label htmlFor={panel.id} id={rowLabelId}>
+                                  {info.title}
+                                  {info.chartType && <>{' (' + info.chartType + ')'}</>}
+                                </label>
+                              </DataListCell>
+                            ]}
                           />
-                          <DataListCheck
-                            aria-labelledby={rowLabelId}
-                            isChecked={panel.isSelected}
-                            id={panel.id}
-                            onChange={onCheck}
-                            otherControls
-                          />
-                        </DataListControl>
-                        <DataListItemCells
-                          dataListCells={[
-                            <DataListCell key={`data-list-cell-${panel.id}`}>
-                              <label htmlFor={panel.id} id={rowLabelId}>
-                                {info.title}
-                                {info.chartType && <>{' (' + info.chartType + ')'}</>}
-                              </label>
-                            </DataListCell>
-                          ]}
-                        />
-                      </DataListItemRow>
-                    </DataListItem>
-                  </Draggable>
-                );
-              })}
-            </DataList>
-          </Droppable>
-          <div className="pf-v5-screen-reader" id={dragDescriptionId}>
-            {t(
-              // eslint-disable-next-line max-len
-              'Press space or enter to begin dragging, and use the arrow keys to navigate up or down. Press enter to confirm the drag, or any other key to cancel the drag operation.'
-            )}
-          </div>
-        </DragDrop>
-      </div>
+                        </DataListItemRow>
+                      </DataListItem>
+                    </Draggable>
+                  );
+                })}
+              </DataList>
+            </Droppable>
+            <div className="pf-v6-screen-reader" id={dragDescriptionId}>
+              {t(
+                // eslint-disable-next-line max-len
+                'Press space or enter to begin dragging, and use the arrow keys to navigate up or down. Press enter to confirm the drag, or any other key to cancel the drag operation.'
+              )}
+            </div>
+          </DragDrop>
+        </div>
+      </ModalBody>
     </Modal>
   );
 };

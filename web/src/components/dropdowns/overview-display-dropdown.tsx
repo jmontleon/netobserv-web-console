@@ -1,4 +1,4 @@
-import { Button, Popper } from '@patternfly/react-core';
+import { Button } from '@patternfly/react-core';
 import { CogIcon } from '@patternfly/react-icons';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -31,55 +31,34 @@ export const OverviewDisplayDropdown: React.FC<OverviewDisplayDropdownProps> = (
   scopes
 }) => {
   const { t } = useTranslation('plugin__netobserv-plugin');
-  const containerRef = React.useRef<HTMLDivElement>(null);
-  const triggerRef = React.useRef<HTMLButtonElement>(null);
-  const popperRef = React.useRef<HTMLDivElement>(null);
   const [isOpen, setOpen] = React.useState<boolean>(false);
 
   const ref = useOutsideClickEvent(() => setOpen(false));
 
-  const trigger = React.useCallback(() => {
-    return (
-      <Button
-        ref={triggerRef}
-        variant="link"
-        icon={<CogIcon />}
-        onClick={() => setOpen(!isOpen)}
-        data-test="display-dropdown-button"
-      >
-        {t('Display options')}
-      </Button>
-    );
-  }, [isOpen, t]);
-
-  const popper = React.useCallback(() => {
-    return (
-      <div id="overview-display-popper" ref={popperRef} className="pf-v5-c-menu" role="dialog">
-        <OverviewDisplayOptions
-          metricScope={metricScope}
-          setMetricScope={setMetricScope}
-          truncateLength={truncateLength}
-          setTruncateLength={setTruncateLength}
-          focus={focus}
-          setFocus={setFocus}
-          scopes={scopes}
-        />
-      </div>
-    );
-  }, [metricScope, setMetricScope, truncateLength, setTruncateLength, focus, setFocus, scopes]);
-
   return (
     <div id="display-dropdown-container" data-test="display-dropdown-container" ref={ref}>
-      <div ref={containerRef}>
-        <Popper
-          trigger={trigger()}
-          triggerRef={triggerRef}
-          popper={popper()}
-          popperRef={popperRef}
-          isVisible={isOpen}
-          enableFlip={true}
-          appendTo={containerRef.current || undefined}
-        />
+      <div>
+        <Button
+          variant="link"
+          icon={<CogIcon />}
+          onClick={() => setOpen(!isOpen)}
+          data-test="display-dropdown-button"
+        >
+          {t('Display options')}
+        </Button>
+        {isOpen && (
+          <div id="overview-display-popper" className="pf-v6-c-menu" role="dialog">
+            <OverviewDisplayOptions
+              metricScope={metricScope}
+              setMetricScope={setMetricScope}
+              truncateLength={truncateLength}
+              setTruncateLength={setTruncateLength}
+              focus={focus}
+              setFocus={setFocus}
+              scopes={scopes}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

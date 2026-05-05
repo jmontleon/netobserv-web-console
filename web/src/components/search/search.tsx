@@ -1,4 +1,4 @@
-import { Button, InputGroup, TextInput, ValidatedOptions } from '@patternfly/react-core';
+import { Button, InputGroup, InputGroupItem, TextInput, ValidatedOptions } from '@patternfly/react-core';
 import { AngleDownIcon, AngleUpIcon, SearchIcon, TimesIcon } from '@patternfly/react-icons';
 import _ from 'lodash';
 import * as React from 'react';
@@ -48,70 +48,82 @@ export const SearchComponent = React.forwardRef<SearchHandle, SearchComponentPro
 
   return (
     <InputGroup>
-      <TextInput
-        data-test="search-topology-element-input"
-        id="search-topology-element-input"
-        className={'search'}
-        placeholder={t('Find in view')}
-        autoFocus
-        type={searchValidated !== ValidatedOptions.default ? 'text' : 'search'}
-        aria-label="search"
-        onKeyPress={e => e.key === 'Enter' && props.setSearchEvent({ searchValue, type: 'searchNext' })}
-        onChange={(event, value) => onChangeSearch(value)}
-        value={searchValue}
-        validated={searchValidated}
-      />
-      {!_.isEmpty(searchResultCount) ? (
+      <InputGroupItem isFill>
         <TextInput
-          value={searchResultCount}
-          isDisabled
-          id="topology-search-result-count"
-          data-test="topology-search-result-count"
+          data-test="search-topology-element-input"
+          id="search-topology-element-input"
+          className={'search'}
+          placeholder={t('Find in view')}
+          autoFocus
+          type={searchValidated !== ValidatedOptions.default ? 'text' : 'search'}
+          aria-label="search"
+          onKeyPress={e => e.key === 'Enter' && props.setSearchEvent({ searchValue, type: 'searchNext' })}
+          onChange={(event, value) => onChangeSearch(value)}
+          value={searchValue}
+          validated={searchValidated}
         />
+      </InputGroupItem>
+      {!_.isEmpty(searchResultCount) ? (
+        <InputGroupItem>
+          <TextInput
+            value={searchResultCount}
+            isDisabled
+            id="topology-search-result-count"
+            data-test="topology-search-result-count"
+          />
+        </InputGroupItem>
       ) : (
         <></>
       )}
       {_.isEmpty(searchResultCount) ? (
-        <Button
-          data-test="search-topology-element-button"
-          id="search-topology-element-button"
-          className={`${props.isDark ? 'dark' : 'light'}`}
-          variant="control"
-          aria-label="search for element button"
-          onClick={() =>
-            searchValidated === ValidatedOptions.error
-              ? onChangeSearch()
-              : props.setSearchEvent({ searchValue, type: 'searchNext' })
-          }
-        >
-          {searchValidated === ValidatedOptions.error ? <TimesIcon /> : <SearchIcon />}
-        </Button>
+        <InputGroupItem>
+          <Button
+            data-test="search-topology-element-button"
+            id="search-topology-element-button"
+            className={`${props.isDark ? 'dark' : 'light'}`}
+            variant="control"
+            aria-label="search for element button"
+            onClick={() =>
+              searchValidated === ValidatedOptions.error
+                ? onChangeSearch()
+                : props.setSearchEvent({ searchValue, type: 'searchNext' })
+            }
+          >
+            {searchValidated === ValidatedOptions.error ? <TimesIcon /> : <SearchIcon />}
+          </Button>
+        </InputGroupItem>
       ) : (
         <>
-          <Button
-            icon={<AngleUpIcon />}
-            data-test="prev-search-topology-element-button"
-            id="prev-search-topology-element-button"
-            variant="control"
-            aria-label="previous button for search element"
-            onClick={() => props.setSearchEvent({ searchValue, type: 'searchPrevious' })}
-          ></Button>
-          <Button
-            icon={<AngleDownIcon />}
-            data-test="next-search-topology-element-button"
-            id="next-search-topology-element-button"
-            variant="control"
-            aria-label="next button for search element"
-            onClick={() => props.setSearchEvent({ searchValue, type: 'searchNext' })}
-          ></Button>
-          <Button
-            icon={<TimesIcon />}
-            data-test="clear-search-topology-element-button"
-            id="clear-search-topology-element-button"
-            variant="control"
-            aria-label="clear button for search element"
-            onClick={() => onChangeSearch()}
-          ></Button>
+          <InputGroupItem>
+            <Button
+              icon={<AngleUpIcon />}
+              data-test="prev-search-topology-element-button"
+              id="prev-search-topology-element-button"
+              variant="control"
+              aria-label="previous button for search element"
+              onClick={() => props.setSearchEvent({ searchValue, type: 'searchPrevious' })}
+            ></Button>
+          </InputGroupItem>
+          <InputGroupItem>
+            <Button
+              icon={<AngleDownIcon />}
+              data-test="next-search-topology-element-button"
+              id="next-search-topology-element-button"
+              variant="control"
+              aria-label="next button for search element"
+              onClick={() => props.setSearchEvent({ searchValue, type: 'searchNext' })}
+            ></Button>
+          </InputGroupItem>
+          <InputGroupItem>
+            <Button
+              icon={<TimesIcon />}
+              data-test="clear-search-topology-element-button"
+              id="clear-search-topology-element-button"
+              variant="control"
+              aria-label="clear button for search element"
+              onClick={() => onChangeSearch()}
+            ></Button>
+          </InputGroupItem>
         </>
       )}
     </InputGroup>

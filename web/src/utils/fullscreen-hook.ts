@@ -5,14 +5,14 @@ export function useFullScreen(): [boolean, React.Dispatch<React.SetStateAction<b
 
   React.useEffect(() => {
     const sidebarExpanded = document.querySelector(
-      '.pf-v5-c-page__sidebar.pf-m-expanded, .pf-v6-c-page__sidebar.pf-m-expanded'
+      '.pf-v6-c-page__sidebar.pf-m-expanded, .pf-v6-c-page__sidebar.pf-m-expanded'
     );
     if (isFullScreen && sidebarExpanded) {
       document.getElementById('nav-toggle')?.click();
     }
 
     const elements = document.querySelectorAll(
-      '#page-main-header, .pf-v5-c-masthead, .pf-v6-c-masthead, #page-sidebar, .pf-v5-c-page__sidebar, .pf-v6-c-page__sidebar'
+      '#page-main-header, .pf-v6-c-masthead, .pf-v6-c-masthead, #page-sidebar, .pf-v6-c-page__sidebar, .pf-v6-c-page__sidebar'
     );
 
     elements.forEach(e => {

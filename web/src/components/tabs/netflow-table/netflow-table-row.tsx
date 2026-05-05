@@ -1,4 +1,4 @@
-import { Td, Tr } from '@patternfly/react-table';
+import { Tbody, Td, Tr } from '@patternfly/react-table';
 import * as React from 'react';
 import CSSTransition from 'react-transition-group/CSSTransition';
 import { Record } from '../../../api/ipfix';
@@ -38,45 +38,46 @@ export const NetflowTableRow: React.FC<NetflowTableRowProps> = ({
   tableWidth,
   isDark
 }) => {
-  const nodeRef = React.useRef<HTMLTableRowElement>(null);
+  const nodeRef = React.useRef<HTMLTableSectionElement>(null);
   const onRowClick = () => {
     onSelect(flow);
   };
 
   return (
     <CSSTransition nodeRef={nodeRef} in={highlight} appear={highlight} timeout={100} classNames="newflow">
-      <Tr
-        ref={nodeRef}
-        id={`netflow-table-row-${rowNumber || 0}`}
-        data-last-render={lastRender || ''}
-        data-test={`tr-${flow.key}`}
-        isRowSelected={flow.key === selectedRecord?.key}
-        onRowClick={onRowClick}
-        className="stripped"
-        style={{ height }}
-      >
-        {showContent &&
-          columns.map(c => (
-            <Td
-              data-test={`td-${flow.key}`}
-              data-test-td-column-id={c.id}
-              data-test-td-value={c.value && c.value(flow)}
-              key={c.id}
-              style={{ height: '100%', width: `${Math.floor((100 * c.width) / tableWidth)}%` }}
-            >
-              {
-                <RecordField
-                  allowPktDrops={allowPktDrops}
-                  flow={flow}
-                  column={c}
-                  size={size}
-                  useLinks={false}
-                  isDark={isDark}
-                />
-              }
-            </Td>
-          ))}
-      </Tr>
+      <Tbody ref={nodeRef}>
+        <Tr
+          id={`netflow-table-row-${rowNumber || 0}`}
+          data-last-render={lastRender || ''}
+          data-test={`tr-${flow.key}`}
+          isRowSelected={flow.key === selectedRecord?.key}
+          onRowClick={onRowClick}
+          className="stripped"
+          style={{ height }}
+        >
+          {showContent &&
+            columns.map(c => (
+              <Td
+                data-test={`td-${flow.key}`}
+                data-test-td-column-id={c.id}
+                data-test-td-value={c.value && c.value(flow)}
+                key={c.id}
+                style={{ height: '100%', width: `${Math.floor((100 * c.width) / tableWidth)}%` }}
+              >
+                {
+                  <RecordField
+                    allowPktDrops={allowPktDrops}
+                    flow={flow}
+                    column={c}
+                    size={size}
+                    useLinks={false}
+                    isDark={isDark}
+                  />
+                }
+              </Td>
+            ))}
+        </Tr>
+      </Tbody>
     </CSSTransition>
   );
 };

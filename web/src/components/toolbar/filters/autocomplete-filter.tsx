@@ -6,7 +6,6 @@ import {
   MenuContent,
   MenuItem,
   MenuList,
-  Popper,
   TextInput,
   ValidatedOptions
 } from '@patternfly/react-core';
@@ -111,9 +110,9 @@ export const AutocompleteFilter: React.FC<AutocompleteFilterProps> = ({
   );
 
   const onAutoCompleteSelect = React.useCallback(
-    (e: React.MouseEvent<Element, MouseEvent> | undefined, itemId: string) => {
+    (e: React.MouseEvent<Element, MouseEvent> | undefined, itemId: string | number | undefined) => {
       e?.stopPropagation();
-      const option = options.find(opt => opt.value === itemId);
+      const option = options.find(opt => opt.value === String(itemId));
       if (!option) {
         return;
       }
@@ -176,45 +175,44 @@ export const AutocompleteFilter: React.FC<AutocompleteFilterProps> = ({
         data-test="autocomplete-container"
         ref={autocompleteContainerRef}
         className="flex"
+        style={{ position: 'relative' }}
       >
-        <Popper
-          trigger={
-            <TextInput
-              type="search"
-              aria-label="search"
-              validated={indicator}
-              placeholder={filterDefinition.placeholder}
-              value={currentValue}
-              onKeyDown={e => {
-                if (e.key === 'Enter') {
-                  onEnter();
-                  e.preventDefault();
-                }
-              }}
-              onChange={(event, value) => onAutoCompleteChange(value)}
-              onBlur={onBlur}
-              ref={searchInputRef}
-              data-test="autocomplete-search"
-              id="autocomplete-search"
-            />
-          }
-          popper={
-            <Menu ref={optionsRef} onSelect={onAutoCompleteSelect} isScrollable={options.length > 8}>
-              <MenuContent>
-                <MenuList id={optionsMenuID}>
-                  {options.map(option => (
-                    <MenuItem data-test={option.value} itemId={option.value} key={option.name} onBlur={onBlur}>
-                      {option.name}
-                    </MenuItem>
-                  ))}
-                </MenuList>
-              </MenuContent>
-            </Menu>
-          }
-          isVisible={!_.isEmpty(options)}
-          enableFlip={false}
-          appendTo={autocompleteContainerRef.current || undefined}
+        <TextInput
+          type="search"
+          aria-label="search"
+          validated={indicator}
+          placeholder={filterDefinition.placeholder}
+          value={currentValue}
+          onKeyDown={e => {
+            if (e.key === 'Enter') {
+              onEnter();
+              e.preventDefault();
+            }
+          }}
+          onChange={(event, value) => onAutoCompleteChange(value)}
+          onBlur={onBlur}
+          ref={searchInputRef}
+          data-test="autocomplete-search"
+          id="autocomplete-search"
         />
+        {!_.isEmpty(options) && (
+          <Menu
+            ref={optionsRef}
+            onSelect={onAutoCompleteSelect}
+            isScrollable={options.length > 8}
+            style={{ position: 'absolute', zIndex: 9999, width: '100%', top: '100%' }}
+          >
+            <MenuContent>
+              <MenuList id={optionsMenuID}>
+                {options.map(option => (
+                  <MenuItem data-test={option.value} itemId={option.value} key={option.name} onBlur={onBlur}>
+                    {option.name}
+                  </MenuItem>
+                ))}
+              </MenuList>
+            </MenuContent>
+          </Menu>
+        )}
       </div>
       <FlexItem>
         <Button

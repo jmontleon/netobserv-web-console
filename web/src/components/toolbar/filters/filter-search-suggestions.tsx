@@ -1,4 +1,4 @@
-import { Flex, FlexItem, Menu, MenuContent, MenuItem, MenuList } from '@patternfly/react-core';
+import { Flex, FlexItem, Menu, MenuContent, MenuItem } from '@patternfly/react-core';
 import React from 'react';
 import { FilterCompare } from '../../../model/filters';
 import { FormUpdateResult, Suggestion } from './filter-search-input';
@@ -32,7 +32,7 @@ export const FilterSearchSuggestions: React.FC<FilterSearchSuggestionsProps> = (
       }}
     >
       <MenuContent>
-        <MenuList>
+        <Menu>
           {suggestions.map((suggestion, index) => (
             <MenuItem
               id={`suggestion-${index}`}
@@ -75,7 +75,7 @@ export const FilterSearchSuggestions: React.FC<FilterSearchSuggestionsProps> = (
               </Flex>
             </MenuItem>
           ))}
-        </MenuList>
+        </Menu>
       </MenuContent>
     </Menu>
   );

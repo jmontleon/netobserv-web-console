@@ -3,10 +3,10 @@ import {
   Dropdown,
   DropdownGroup,
   DropdownItem,
+  DropdownList,
   MenuToggle,
   MenuToggleElement,
   OverflowMenu,
-  OverflowMenuContent,
   OverflowMenuControl,
   OverflowMenuGroup,
   OverflowMenuItem,
@@ -164,43 +164,53 @@ export const ViewOptionsToolbar = React.forwardRef<SearchHandle, ViewOptionsTool
     if (props.selectedViewId === 'overview') {
       dropdownItems.push(
         <DropdownGroup key="panels-group" label={t('Manage')}>
-          <DropdownItem
-            key="panels"
-            id="manage-overview-panels-button"
-            onClick={() => props.setOverviewModalOpen(true)}
-          >
-            {t('Panels')}
-          </DropdownItem>
+          <DropdownList>
+            <DropdownItem
+              key="panels"
+              id="manage-overview-panels-button"
+              onClick={() => props.setOverviewModalOpen(true)}
+            >
+              {t('Panels')}
+            </DropdownItem>
+          </DropdownList>
         </DropdownGroup>
       );
       dropdownItems.push(
         <DropdownGroup key="export-group" label={t('Actions')}>
-          <DropdownItem key="export" id="export-button" onClick={() => onOverviewExport()}>
-            {t('Export overview')}
-          </DropdownItem>
+          <DropdownList>
+            <DropdownItem key="export" id="export-button" onClick={() => onOverviewExport()}>
+              {t('Export overview')}
+            </DropdownItem>
+          </DropdownList>
         </DropdownGroup>
       );
     } else if (props.selectedViewId === 'table') {
       dropdownItems.push(
         <DropdownGroup key="columns-group" label={t('Manage')}>
-          <DropdownItem key="columns" id="manage-columns-button" onClick={() => props.setColModalOpen(true)}>
-            {t('Columns')}
-          </DropdownItem>
+          <DropdownList>
+            <DropdownItem key="columns" id="manage-columns-button" onClick={() => props.setColModalOpen(true)}>
+              {t('Columns')}
+            </DropdownItem>
+          </DropdownList>
         </DropdownGroup>
       );
       dropdownItems.push(
         <DropdownGroup key="export-group" label={t('Actions')}>
-          <DropdownItem key="export" id="export-button" onClick={() => props.setExportModalOpen(true)}>
-            {t('Export')}
-          </DropdownItem>
+          <DropdownList>
+            <DropdownItem key="export" id="export-button" onClick={() => props.setExportModalOpen(true)}>
+              {t('Export')}
+            </DropdownItem>
+          </DropdownList>
         </DropdownGroup>
       );
     } else if (props.selectedViewId === 'topology') {
       dropdownItems.push(
         <DropdownGroup key="export-group" label={t('Actions')}>
-          <DropdownItem key="export" id="export-button" onClick={() => onTopologyExport()}>
-            {t('Export view')}
-          </DropdownItem>
+          <DropdownList>
+            <DropdownItem key="export" id="export-button" onClick={() => onTopologyExport()}>
+              {t('Export view')}
+            </DropdownItem>
+          </DropdownList>
         </DropdownGroup>
       );
     }
@@ -237,54 +247,50 @@ export const ViewOptionsToolbar = React.forwardRef<SearchHandle, ViewOptionsTool
   return (
     <Toolbar data-test-id="view-options-toolbar" id="view-options-toolbar" className={isDarkTheme ? 'dark' : ''}>
       <ToolbarItem className="flex-start view-options-first">
-        <OverflowMenuItem key="display">
-          {props.selectedViewId === 'overview' && (
-            <OverviewDisplayDropdown
-              metricScope={props.metricScope}
-              setMetricScope={props.setMetricScope}
-              truncateLength={props.overviewTruncateLength}
-              setTruncateLength={props.setOverviewTruncateLength}
-              focus={props.overviewFocus}
-              setFocus={props.setOverviewFocus}
-              scopes={caps.availableScopes}
-            />
-          )}
-          {props.selectedViewId === 'table' && (
-            <TableDisplayDropdown
-              size={props.size}
-              setSize={props.setSize}
-              showDuplicates={props.showDuplicates}
-              setShowDuplicates={props.setShowDuplicates}
-            />
-          )}
-          {props.selectedViewId === 'topology' && (
-            <TopologyDisplayDropdown
-              metricFunction={props.topologyMetricFunction}
-              setMetricFunction={props.setTopologyMetricFunction}
-              metricType={props.topologyMetricType}
-              setMetricType={props.setTopologyMetricType}
-              metricScope={props.metricScope}
-              setMetricScope={props.setMetricScope}
-              topologyOptions={props.topologyOptions}
-              setTopologyOptions={props.setTopologyOptions}
-              allowedTypes={caps.allowedMetricTypes}
-              scopes={caps.availableScopes}
-            />
-          )}
-        </OverflowMenuItem>
+        {props.selectedViewId === 'overview' && (
+          <OverviewDisplayDropdown
+            metricScope={props.metricScope}
+            setMetricScope={props.setMetricScope}
+            truncateLength={props.overviewTruncateLength}
+            setTruncateLength={props.setOverviewTruncateLength}
+            focus={props.overviewFocus}
+            setFocus={props.setOverviewFocus}
+            scopes={caps.availableScopes}
+          />
+        )}
+        {props.selectedViewId === 'table' && (
+          <TableDisplayDropdown
+            size={props.size}
+            setSize={props.setSize}
+            showDuplicates={props.showDuplicates}
+            setShowDuplicates={props.setShowDuplicates}
+          />
+        )}
+        {props.selectedViewId === 'topology' && (
+          <TopologyDisplayDropdown
+            metricFunction={props.topologyMetricFunction}
+            setMetricFunction={props.setTopologyMetricFunction}
+            metricType={props.topologyMetricType}
+            setMetricType={props.setTopologyMetricType}
+            metricScope={props.metricScope}
+            setMetricScope={props.setMetricScope}
+            topologyOptions={props.topologyOptions}
+            setTopologyOptions={props.setTopologyOptions}
+            allowedTypes={caps.allowedMetricTypes}
+            scopes={caps.availableScopes}
+          />
+        )}
       </ToolbarItem>
       {props.selectedViewId === 'topology' && (
         <ToolbarItem className="flex-start" id="search-container" data-test="search-container">
           <SearchComponent ref={ref} setSearchEvent={props.setSearchEvent} isDark={isDarkTheme} />
         </ToolbarItem>
       )}
-      <ToolbarItem className="flex-start view-options-last" align={{ default: 'alignRight' }}>
+      <ToolbarItem className="flex-start view-options-last" align={{ default: 'alignEnd' }}>
         <OverflowMenu breakpoint="2xl">
-          <OverflowMenuContent isPersistent>
-            <OverflowMenuGroup groupType="button" isPersistent className="view-options-group flex-start">
-              {viewOptionsContent()}
-            </OverflowMenuGroup>
-          </OverflowMenuContent>
+          <OverflowMenuGroup groupType="button" isPersistent className="view-options-group flex-start">
+            {viewOptionsContent()}
+          </OverflowMenuGroup>
           <OverflowMenuControl className="flex-start">{viewOptionsControl()}</OverflowMenuControl>
         </OverflowMenu>
       </ToolbarItem>

@@ -1,4 +1,4 @@
-import { Popper, SearchInput, ValidatedOptions } from '@patternfly/react-core';
+import { SearchInput, ValidatedOptions } from '@patternfly/react-core';
 import _ from 'lodash';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -477,15 +477,8 @@ export const FilterSearchInput: React.FC<FilterSearchInputProps> = ({
 
   return (
     <div id="filter-search-input-container" ref={filterSearchInputContainerRef}>
-      <Popper
-        trigger={searchInput()}
-        triggerRef={searchInputRef}
-        popper={popper()}
-        popperRef={popperRef}
-        isVisible={isPopperOpen || suggestions.length > 0}
-        enableFlip={false}
-        appendTo={filterSearchInputContainerRef.current || undefined}
-      />
+      {searchInput()}
+      {(isPopperOpen || suggestions.length > 0) && popper()}
     </div>
   );
 };

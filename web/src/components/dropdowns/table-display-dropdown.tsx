@@ -1,4 +1,4 @@
-import { Button, Popper } from '@patternfly/react-core';
+import { Button } from '@patternfly/react-core';
 import { CogIcon } from '@patternfly/react-icons';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -22,52 +22,31 @@ export const TableDisplayDropdown: React.FC<TableDisplayDropdownProps> = ({
   setShowDuplicates
 }) => {
   const { t } = useTranslation('plugin__netobserv-plugin');
-  const containerRef = React.useRef<HTMLDivElement>(null);
-  const triggerRef = React.useRef<HTMLButtonElement>(null);
-  const popperRef = React.useRef<HTMLDivElement>(null);
   const [isOpen, setOpen] = React.useState<boolean>(false);
 
   const ref = useOutsideClickEvent(() => setOpen(false));
 
-  const trigger = React.useCallback(() => {
-    return (
-      <Button
-        ref={triggerRef}
-        variant="link"
-        icon={<CogIcon />}
-        onClick={() => setOpen(!isOpen)}
-        data-test="display-dropdown-button"
-      >
-        {t('Display options')}
-      </Button>
-    );
-  }, [isOpen, t]);
-
-  const popper = React.useCallback(() => {
-    return (
-      <div id="table-display-popper" ref={popperRef} className="pf-v5-c-menu" role="dialog">
-        <TableDisplayOptions
-          size={size}
-          setSize={setSize}
-          showDuplicates={showDuplicates}
-          setShowDuplicates={setShowDuplicates}
-        />
-      </div>
-    );
-  }, [size, setSize, showDuplicates, setShowDuplicates]);
-
   return (
     <div id="display-dropdown-container" data-test="display-dropdown-container" ref={ref}>
-      <div ref={containerRef}>
-        <Popper
-          trigger={trigger()}
-          triggerRef={triggerRef}
-          popper={popper()}
-          popperRef={popperRef}
-          isVisible={isOpen}
-          enableFlip={true}
-          appendTo={containerRef.current || undefined}
-        />
+      <div>
+        <Button
+          variant="link"
+          icon={<CogIcon />}
+          onClick={() => setOpen(!isOpen)}
+          data-test="display-dropdown-button"
+        >
+          {t('Display options')}
+        </Button>
+        {isOpen && (
+          <div id="table-display-popper" className="pf-v6-c-menu" role="dialog">
+            <TableDisplayOptions
+              size={size}
+              setSize={setSize}
+              showDuplicates={showDuplicates}
+              setShowDuplicates={setShowDuplicates}
+            />
+          </div>
+        )}
       </div>
     </div>
   );

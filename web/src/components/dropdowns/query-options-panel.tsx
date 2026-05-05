@@ -1,4 +1,4 @@
-import { Radio, Text, TextVariants, Tooltip } from '@patternfly/react-core';
+import { Radio, Text, ContentVariants, Tooltip } from '@patternfly/react-core';
 import { InfoAltIcon } from '@patternfly/react-icons';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -80,15 +80,15 @@ export const QueryOptionsPanel: React.FC<QueryOptionsProps> = ({
 
   return (
     <>
-      <div className="pf-v5-c-menu__group">
+      <div className="pf-v6-c-menu__group">
         <Tooltip
           content={t(
             // eslint-disable-next-line max-len
             'Log type to query. A conversation is an aggregation of flows between same peers. Only ended conversations will appear in Overview and Topology tabs.'
           )}
         >
-          <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+          <div className="pf-v6-c-menu__group-title">
+            <Text component={ContentVariants.p}>
               {t('Log type')} <InfoAltIcon />
             </Text>
           </div>
@@ -98,7 +98,7 @@ export const QueryOptionsPanel: React.FC<QueryOptionsProps> = ({
             (!allowFlow && opt.value === 'flowLog') || (!allowConnection && opt.value === 'allConnections');
           return (
             <div key={`recordType-${opt.value}`}>
-              <label className="display-dropdown-padding pf-v5-c-menu__menu-item">
+              <label className="display-dropdown-padding pf-v6-c-menu__menu-item">
                 <Tooltip
                   trigger={disabled ? 'mouseenter focus' : ''}
                   content={
@@ -131,15 +131,15 @@ export const QueryOptionsPanel: React.FC<QueryOptionsProps> = ({
           );
         })}
       </div>
-      <div className="pf-v5-c-menu__group">
+      <div className="pf-v6-c-menu__group">
         <Tooltip
           content={t(
             // eslint-disable-next-line max-len
             'Which datasource to query from console plugin pod. Prometheus holds a subset of metrics compared to Loki with better performances. Select "Auto" to pick the best datasource automatically.'
           )}
         >
-          <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+          <div className="pf-v6-c-menu__group-title">
+            <Text component={ContentVariants.p}>
               {t('Datasource')} <InfoAltIcon />
             </Text>
           </div>
@@ -148,7 +148,7 @@ export const QueryOptionsPanel: React.FC<QueryOptionsProps> = ({
           const disabled = (!allowProm && opt.value === 'prom') || (!allowLoki && opt.value === 'loki');
           return (
             <div key={`dataSource-${opt.value}`}>
-              <label className="display-dropdown-padding pf-v5-c-menu__menu-item">
+              <label className="display-dropdown-padding pf-v6-c-menu__menu-item">
                 <Tooltip
                   trigger={disabled ? 'mouseenter focus' : ''}
                   content={
@@ -183,7 +183,7 @@ export const QueryOptionsPanel: React.FC<QueryOptionsProps> = ({
           );
         })}
       </div>
-      <div className="pf-v5-c-menu__group">
+      <div className="pf-v6-c-menu__group">
         <Tooltip
           content={
             <div>
@@ -199,8 +199,8 @@ export const QueryOptionsPanel: React.FC<QueryOptionsProps> = ({
             </div>
           }
         >
-          <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+          <div className="pf-v6-c-menu__group-title">
+            <Text component={ContentVariants.p}>
               {t('Drops filter')} <InfoAltIcon />
             </Text>
           </div>
@@ -209,7 +209,7 @@ export const QueryOptionsPanel: React.FC<QueryOptionsProps> = ({
           const disabled = !allowPktDrops && opt.value !== 'all';
           return (
             <div key={`packet-loss-${opt.value}`}>
-              <label className="display-dropdown-padding pf-v5-c-menu__menu-item">
+              <label className="display-dropdown-padding pf-v6-c-menu__menu-item">
                 <Tooltip
                   trigger={disabled ? 'mouseenter focus' : ''}
                   content={
@@ -237,7 +237,7 @@ export const QueryOptionsPanel: React.FC<QueryOptionsProps> = ({
           );
         })}
       </div>
-      <div className="pf-v5-c-menu__group">
+      <div className="pf-v6-c-menu__group">
         <Tooltip
           content={
             (useTopK ? t('Top items for internal backend queries.') : t('Limit for internal backend queries.')) +
@@ -248,15 +248,15 @@ export const QueryOptionsPanel: React.FC<QueryOptionsProps> = ({
             )
           }
         >
-          <div className="pf-v5-c-menu__group-title">
-            <Text component={TextVariants.p}>
+          <div className="pf-v6-c-menu__group-title">
+            <Text component={ContentVariants.p}>
               {useTopK ? t('Top / Bottom') : t('Limit')} <InfoAltIcon />
             </Text>
           </div>
         </Tooltip>
         {values.map(l => (
           <div key={'limit-' + l}>
-            <label className="display-dropdown-padding pf-v5-c-menu__menu-item">
+            <label className="display-dropdown-padding pf-v6-c-menu__menu-item">
               <Radio
                 data-test={'limit-' + l}
                 id={'limit-' + l}

@@ -1,18 +1,17 @@
 import { ResourceLink } from '@openshift-console/dynamic-plugin-sdk';
 import {
   Bullseye,
+  Content,
+  ContentVariants,
   Drawer,
+  DrawerActions,
+  DrawerCloseButton,
   DrawerContent,
   DrawerContentBody,
   DrawerHead,
   DrawerPanelContent,
   EmptyState,
-  EmptyStateHeader,
-  EmptyStateIcon,
-  Gallery,
-  Text,
-  TextContent,
-  TextVariants
+  Gallery
 } from '@patternfly/react-core';
 import { CheckCircleIcon } from '@patternfly/react-icons';
 import * as React from 'react';
@@ -61,6 +60,9 @@ export const HealthDrawerContainer: React.FC<HealthDrawerContainerProps> = ({ ti
                 <span tabIndex={isExpanded ? 0 : -1} ref={drawerRef}>
                   {selectedItem && <ResourceLink inline={true} kind={selectedItem.k8sKind} name={selectedItem.name} />}
                 </span>
+                <DrawerActions>
+                  <DrawerCloseButton onClick={() => setSelectedItemName(undefined)} />
+                </DrawerActions>
               </DrawerHead>
               {selectedItem && (
                 <div className="health-gallery-drawer-content">
@@ -71,18 +73,14 @@ export const HealthDrawerContainer: React.FC<HealthDrawerContainerProps> = ({ ti
           }
         >
           <DrawerContentBody>
-            <TextContent>
-              <Text component={TextVariants.h3}>{title}</Text>
-            </TextContent>
+            <Content component={ContentVariants.h3}>{title}</Content>
             {!hasAnyViolations && (
               <Bullseye>
-                <EmptyState>
-                  <EmptyStateHeader
-                    titleText={t('No violations found')}
-                    headingLevel="h2"
-                    icon={<EmptyStateIcon icon={CheckCircleIcon} />}
-                  />
-                </EmptyState>
+                <EmptyState
+                  titleText={t('No violations found')}
+                  headingLevel="h2"
+                  icon={CheckCircleIcon}
+                />
               </Bullseye>
             )}
             {hasAnyViolations && (

@@ -6,9 +6,8 @@ import {
   CardTitle,
   Flex,
   FlexItem,
-  Text,
-  TextContent,
-  TextVariants
+  Content,
+  ContentVariants
 } from '@patternfly/react-core';
 import { BellIcon, ExclamationCircleIcon, ExclamationTriangleIcon, InfoAltIcon } from '@patternfly/react-icons';
 import * as React from 'react';
@@ -103,22 +102,22 @@ export const HealthCard: React.FC<HealthCardProps> = ({
         }}
       >
         {hideTitle ? (
-          <span id={`health-card-title-${name || 'global'}`} className="pf-v5-screen-reader">
+          <span id={`health-card-title-${name || 'global'}`} className="pf-v6-screen-reader">
             {k8sKind && name ? `${k8sKind} ${name}` : t('Global')}
           </span>
         ) : (
-          <Flex
-            gap={{ default: 'gapSm' }}
-            alignItems={{ default: 'alignItemsCenter' }}
-            flexWrap={{ default: 'nowrap' }}
-          >
-            <FlexItem>{icon}</FlexItem>
-            <FlexItem>
-              <CardTitle id={`health-card-title-${name || 'global'}`}>
+          <CardTitle id={`health-card-title-${name || 'global'}`}>
+            <Flex
+              gap={{ default: 'gapSm' }}
+              alignItems={{ default: 'alignItemsCenter' }}
+              flexWrap={{ default: 'nowrap' }}
+            >
+              <FlexItem>{icon}</FlexItem>
+              <FlexItem>
                 {k8sKind && name ? <ResourceLink inline={true} kind={k8sKind} name={name} /> : t('Global')}
-              </CardTitle>
-            </FlexItem>
-          </Flex>
+              </FlexItem>
+            </Flex>
+          </CardTitle>
         )}
       </CardHeader>
       <CardBody>
@@ -151,23 +150,19 @@ export const HealthCard: React.FC<HealthCardProps> = ({
           <FlexItem>
             <Flex direction={{ default: 'column' }} alignItems={{ default: 'alignItemsCenter' }}>
               <FlexItem>
-                <TextContent>
-                  <Text
-                    component={TextVariants.small}
-                    style={{
-                      color: 'var(--pf-t--global--text--color--subtle)'
-                    }}
-                  >
-                    {t('Score')}
-                  </Text>
-                </TextContent>
+                <Content
+                  component={ContentVariants.small}
+                  style={{
+                    color: 'var(--pf-t--global--text--color--subtle)'
+                  }}
+                >
+                  {t('Score')}
+                </Content>
               </FlexItem>
               <FlexItem>
-                <TextContent>
-                  <Text component={TextVariants.h1}>
-                    {isNaN(score) || !isFinite(score) ? '-' : valueFormat(score, 1)}
-                  </Text>
-                </TextContent>
+                <Content component={ContentVariants.h1}>
+                  {isNaN(score) || !isFinite(score) ? '-' : valueFormat(score, 1)}
+                </Content>
               </FlexItem>
             </Flex>
           </FlexItem>

@@ -309,7 +309,7 @@ Cypress.Commands.add('checkPanel', (panelName) => {
 Cypress.Commands.add('checkPopItems', (id, names) => {
     for (let i = 0; i < names.length; i++) {
         cy.get(id).contains(names[i])
-            .closest('.pf-v5-c-data-list__item-row').find('.pf-v5-c-data-list__check');
+            .closest('.pf-v6-c-data-list__item-row').find('.pf-v6-c-data-list__check');
     }
 });
 

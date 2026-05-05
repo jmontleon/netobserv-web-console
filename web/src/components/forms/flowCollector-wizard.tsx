@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   Button,
-  PageSection,
+  Page,
   Title,
   Wizard,
   WizardFooterWrapper,
@@ -144,7 +144,7 @@ export const FlowCollectorWizard: FC<FlowCollectorWizardProps> = props => {
             }
           }
           return (
-            <PageSection id="pageSection">
+            <Page id="pageSection">
               <div id="pageHeader">
                 <Title headingLevel="h1" size="2xl">
                   {t('Network Observability FlowCollector setup')}
@@ -206,7 +206,7 @@ export const FlowCollectorWizard: FC<FlowCollectorWizardProps> = props => {
                   </WizardStep>
                 </Wizard>
               </div>
-            </PageSection>
+            </Page>
           );
         }}
       </Consumer>

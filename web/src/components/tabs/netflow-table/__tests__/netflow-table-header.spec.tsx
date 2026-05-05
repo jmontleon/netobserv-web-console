@@ -1,4 +1,4 @@
-import { SortByDirection, Table, Tbody } from '@patternfly/react-table';
+import { SortByDirection, Table, Tbody, Td, Tr } from '@patternfly/react-table';
 import { fireEvent, render } from '@testing-library/react';
 import * as React from 'react';
 import { Column, ColumnsId, ColumnSizeMap } from '../../../../utils/columns';
@@ -30,7 +30,7 @@ const NetflowTableHeaderWrapper: React.FC<{
         setColumnSizes={setColumnSizes}
         tableWidth={100}
       />
-      <Tbody></Tbody>
+      <Tbody><Tr><Td /></Tr></Tbody>
     </Table>
   );
 };

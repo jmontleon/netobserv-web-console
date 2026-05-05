@@ -1,4 +1,4 @@
-import { Badge, Dropdown, DropdownItem, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
+import { Badge, Dropdown, DropdownItem, DropdownList, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FilterCompare, FilterComponent, getCompareText } from '../../../model/filters';
@@ -108,7 +108,9 @@ export const CompareFilter: React.FC<CompareFilterProps> = ({ value, setValue, c
         </MenuToggle>
       )}
     >
-      {getItems()}
+      <DropdownList>
+        {getItems()}
+      </DropdownList>
     </Dropdown>
   );
 };

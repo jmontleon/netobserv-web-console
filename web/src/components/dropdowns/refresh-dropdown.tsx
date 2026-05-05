@@ -1,4 +1,4 @@
-import { Dropdown, DropdownItem, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
+import { Dropdown, DropdownItem, DropdownList, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
 import * as _ from 'lodash';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -65,11 +65,13 @@ export const RefreshDropdown: React.FC<RefreshDropdownProps> = ({ disabled, id, 
           </MenuToggle>
         )}
       >
-        {_.map(refreshOptions, (name, key) => (
-          <DropdownItem data-test={key} id={key} component="button" key={key} onClick={() => onChange(key)}>
-            {name}
-          </DropdownItem>
-        ))}
+        <DropdownList>
+          {_.map(refreshOptions, (name, key) => (
+            <DropdownItem data-test={key} id={key} component="button" key={key} onClick={() => onChange(key)}>
+              {name}
+            </DropdownItem>
+          ))}
+        </DropdownList>
       </Dropdown>
     </div>
   );

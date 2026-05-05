@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { ResourceYAMLEditor } from '@openshift-console/dynamic-plugin-sdk';
-import { Button, PageSection, Title, Wizard, WizardStep, WizardStepType } from '@patternfly/react-core';
+import { Button, Page, Title, Wizard, WizardStep, WizardStepType } from '@patternfly/react-core';
 import { RJSFSchema } from '@rjsf/utils';
 import validator from '@rjsf/validator-ajv8';
 import _ from 'lodash';
@@ -92,7 +92,7 @@ export const FlowMetricWizard: FC<FlowMetricWizardProps> = props => {
             setData(ctx.data);
           }
           return (
-            <PageSection id="pageSection">
+            <Page>
               <div id="pageHeader">
                 <Title headingLevel="h1" size="2xl">
                   {t('Network Observability FlowMetric setup')}
@@ -156,7 +156,7 @@ export const FlowMetricWizard: FC<FlowMetricWizardProps> = props => {
                   </WizardStep>
                 </Wizard>
               </div>
-            </PageSection>
+            </Page>
           );
         }}
       </Consumer>

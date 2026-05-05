@@ -1,4 +1,4 @@
-import { Dropdown, DropdownItem, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
+import { Dropdown, DropdownItem, DropdownList, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { MetricScopeOptions } from '../../model/metrics';
@@ -44,19 +44,21 @@ export const GroupDropdown: React.FC<GroupDropdownProps> = ({
         </MenuToggle>
       )}
     >
-      {getGroupsForScope(scope, scopes).map(v => (
-        <DropdownItem
-          data-test={v}
-          id={v}
-          key={v}
-          onClick={() => {
-            setOpen(false);
-            setGroupType(v);
-          }}
-        >
-          {getGroupName(v, scopes, t)}
-        </DropdownItem>
-      ))}
+      <DropdownList>
+        {getGroupsForScope(scope, scopes).map(v => (
+          <DropdownItem
+            data-test={v}
+            id={v}
+            key={v}
+            onClick={() => {
+              setOpen(false);
+              setGroupType(v);
+            }}
+          >
+            {getGroupName(v, scopes, t)}
+          </DropdownItem>
+        ))}
+      </DropdownList>
     </Dropdown>
   );
 };
