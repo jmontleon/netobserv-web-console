@@ -26,7 +26,7 @@ describe('<NetflowTable />', () => {
     const flows = FlowsSample.slice(0, FlowsSample.length);
     const { container } = render(<NetflowTable flows={flows} columns={ShuffledColumnSample} {...mocks} />);
     await waitFor(() => {
-      expect(container.querySelectorAll('tbody tr').length).toBeGreaterThan(0);
+      expect(container.querySelectorAll('table tr').length).toBeGreaterThan(0);
     });
   });
 
@@ -34,7 +34,7 @@ describe('<NetflowTable />', () => {
     const flows = FlowsMock.slice(0, FlowsMock.length);
     const { container } = render(<NetflowTable flows={flows} columns={ShuffledColumnSample} {...mocks} />);
     await waitFor(() => {
-      expect(container.querySelectorAll('tbody tr').length).toBeGreaterThan(0);
+      expect(container.querySelectorAll('table tr').length).toBeGreaterThan(0);
     });
   });
 
@@ -42,13 +42,13 @@ describe('<NetflowTable />', () => {
     const flows = FlowsSample.slice(0, 1);
     const { container, rerender } = render(<NetflowTable flows={flows} columns={ShuffledColumnSample} {...mocks} />);
     await waitFor(() => {
-      expect(container.querySelectorAll('tbody tr').length).toBeGreaterThan(0);
+      expect(container.querySelectorAll('table tr').length).toBeGreaterThan(0);
     });
 
     const flowsupdated = FlowsSample.slice(0, FlowsSample.length);
     rerender(<NetflowTable flows={flowsupdated} columns={ShuffledColumnSample} {...mocks} />);
     await waitFor(() => {
-      expect(container.querySelectorAll('tbody tr').length).toBeGreaterThanOrEqual(flowsupdated.length);
+      expect(container.querySelectorAll('table tr').length).toBeGreaterThanOrEqual(flowsupdated.length);
     });
   });
 

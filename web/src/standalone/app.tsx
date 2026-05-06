@@ -27,8 +27,6 @@ import NetflowTab from '../components/netflow-traffic-tab';
 import { ContextSingleton } from '../utils/context';
 import Header from './header';
 
-import '@patternfly/patternfly/patternfly-charts-theme-dark.css';
-import '@patternfly/patternfly/patternfly-theme-dark.css';
 import '@patternfly/react-core/dist/styles/base.css';
 import './index.css';
 

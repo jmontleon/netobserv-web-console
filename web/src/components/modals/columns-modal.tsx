@@ -8,9 +8,6 @@ import {
   DataListItem,
   DataListItemCells,
   DataListItemRow,
-  DragDrop,
-  Draggable,
-  Droppable,
   Flex,
   FlexItem,
   Content,
@@ -18,6 +15,7 @@ import {
   ModalBody,
   Tooltip
 } from '@patternfly/react-core';
+import { DragDrop, Draggable, Droppable } from '@patternfly/react-core/deprecated';
 import * as _ from 'lodash';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';

@@ -1,5 +1,5 @@
 import { Bullseye, Spinner } from '@patternfly/react-core';
-import { SortByDirection, Table, Tbody } from '@patternfly/react-table';
+import { SortByDirection, Table } from '@patternfly/react-table';
 import * as _ from 'lodash';
 import * as React from 'react';
 
@@ -138,14 +138,17 @@ export const NetflowTable = React.forwardRef<NetflowTableHandle, NetflowTablePro
    * this fix a bug in PF TableComposable when refresh occurs after scroll
    * without rebuilding the entire table */
   React.useEffect(() => {
-    const tbody = document.getElementById('table-body');
-    if (tbody) {
-      const children = Array.from(tbody.children);
-      for (let i = 0; i < children.length; i++) {
-        const child = children[i];
-        const childLastRender = child.getAttribute('data-last-render');
-        if (childLastRender !== lastRender) {
-          child.remove();
+    const table = document.querySelector('[data-test="table-composable"]');
+    if (table) {
+      const tbodies = Array.from(table.querySelectorAll(':scope > tbody'));
+      for (let i = 0; i < tbodies.length; i++) {
+        const tbody = tbodies[i];
+        const tr = tbody.querySelector('tr[data-last-render]');
+        if (tr) {
+          const trLastRender = tr.getAttribute('data-last-render');
+          if (trLastRender !== lastRender) {
+            tbody.remove();
+          }
         }
       }
     }
@@ -322,9 +325,7 @@ export const NetflowTable = React.forwardRef<NetflowTableHandle, NetflowTablePro
           setColumnSizes={props.setColumnSizes}
           tableWidth={width}
         />
-        <Tbody id="table-body" data-test="table-body">
-          {getBody()}
-        </Tbody>
+        {getBody()}
       </Table>
     </div>
   );
