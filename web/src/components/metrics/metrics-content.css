@@ -1,5 +1,4 @@
 @import '@patternfly/patternfly/patternfly-charts.css';
-@import '@patternfly/patternfly/patternfly-charts-theme-dark.css';
 
 /* OCP 4.22+ uses pf-v6-theme-dark, but chart dark overrides are scoped to pf-v5-theme-dark.
    Duplicate chart dark theme variables under pf-v6-theme-dark, scoped to our chart containers. */
