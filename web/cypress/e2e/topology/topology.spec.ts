@@ -48,8 +48,8 @@ describe('netflow-topology', () => {
     cy.get('.pf-v5-c-chart').should('exist');
 
     //close drawer
-    cy.get('.pf-v5-c-drawer__close').click();
-    cy.get('.pf-v5-c-drawer__panel-main').should('not.exist');
+    cy.get('.pf-v6-c-drawer__close').click();
+    cy.get('.pf-v6-c-drawer__panel-main').should('not.exist');
   });
 
   it('update options', () => {

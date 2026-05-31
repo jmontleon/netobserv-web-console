@@ -68,12 +68,12 @@ export const SummaryFilterButton: React.FC<SummaryFilterButtonProps> = ({
             onClick={() => setOpen(!isOpen)}
             isExpanded={isOpen}
             variant="plain"
-          >
-            <FilterIcon />
-          </MenuToggle>
+            icon={<FilterIcon />}
+          />
         )}
         popperProps={{
-          position: 'right'
+          placement: 'bottom-end',
+          appendTo: 'inline'
         }}
         id={id}
         selected={selected}

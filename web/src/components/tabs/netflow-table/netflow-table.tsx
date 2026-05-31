@@ -322,9 +322,7 @@ export const NetflowTable = React.forwardRef<NetflowTableHandle, NetflowTablePro
           setColumnSizes={props.setColumnSizes}
           tableWidth={width}
         />
-        <Tbody id="table-body" data-test="table-body">
-          {getBody()}
-        </Tbody>
+{getBody()}
       </Table>
     </div>
   );

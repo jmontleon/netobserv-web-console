@@ -111,7 +111,7 @@ export const AutocompleteFilter: React.FC<AutocompleteFilterProps> = ({
   );
 
   const onAutoCompleteSelect = React.useCallback(
-    (e: React.MouseEvent<Element, MouseEvent> | undefined, itemId: string) => {
+    (e: React.MouseEvent<Element, MouseEvent> | undefined, itemId: string | number | undefined) => {
       e?.stopPropagation();
       const option = options.find(opt => opt.value === itemId);
       if (!option) {
@@ -212,8 +212,10 @@ export const AutocompleteFilter: React.FC<AutocompleteFilterProps> = ({
             </Menu>
           }
           isVisible={!_.isEmpty(options)}
-          enableFlip={false}
-          appendTo={autocompleteContainerRef.current || undefined}
+          popperProps={{
+            enableFlip: false,
+            appendTo: autocompleteContainerRef.current || undefined
+          }}
         />
       </div>
       <FlexItem>
@@ -232,7 +234,7 @@ export const AutocompleteFilter: React.FC<AutocompleteFilterProps> = ({
               }
             }, 100)
           }
-        ></Button>
+        />
       </FlexItem>
     </Flex>
   );

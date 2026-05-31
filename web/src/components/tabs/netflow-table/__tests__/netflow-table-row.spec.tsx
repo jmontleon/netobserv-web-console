@@ -21,9 +21,7 @@ describe('<NetflowTableRow />', () => {
     flows = FlowsSample;
     const { container } = render(
       <table>
-        <tbody>
-          <NetflowTableRow flow={flows[0]} columns={DefaultColumnSample} {...mocks} highlight={false} />
-        </tbody>
+        <NetflowTableRow flow={flows[0]} columns={DefaultColumnSample} {...mocks} highlight={false} />
       </table>
     );
     expect(container.querySelectorAll('tr')).toHaveLength(1);

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { ResourceYAMLEditor } from '@openshift-console/dynamic-plugin-sdk';
-import { FormHelperText, PageSection, Title } from '@patternfly/react-core';
+import { FormHelperText, Page, Title } from '@patternfly/react-core';
 import { UiSchema } from '@rjsf/utils';
 import _ from 'lodash';
 import React, { FC, Suspense } from 'react';
@@ -39,7 +39,7 @@ export const ResourceForm: FC<ResourceFormProps> = ({ uiSchema }) => {
           setData(ctx.data);
         }
         return (
-          <PageSection id="pageSection">
+          <Page id="pageSection">
             <div id="pageHeader">
               <Title headingLevel="h1" size="2xl">
                 {ctx.isUpdate ? t('Update {{kind}}', { kind: ctx.kind }) : t('Create {{kind}}', { kind: ctx.kind })}
@@ -100,7 +100,7 @@ export const ResourceForm: FC<ResourceFormProps> = ({ uiSchema }) => {
                 onCancel={() => setDeleteModalOpen(false)}
               />
             )}
-          </PageSection>
+          </Page>
         );
       }}
     </Consumer>

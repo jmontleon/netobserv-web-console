@@ -1,4 +1,4 @@
-import { Dropdown, DropdownItem, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
+import { Dropdown, DropdownItem, DropdownList, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { LayoutName } from '../../model/topology';
@@ -8,9 +8,10 @@ export interface LayoutDropdownProps {
   selected: LayoutName;
   setLayout: (l: LayoutName) => void;
   id?: string;
+  popperProps?: Record<string, unknown>;
 }
 
-export const LayoutDropdown: React.FC<LayoutDropdownProps> = ({ selected, setLayout, id }) => {
+export const LayoutDropdown: React.FC<LayoutDropdownProps> = ({ selected, setLayout, id, popperProps }) => {
   const { t } = useTranslation('plugin__netobserv-plugin');
   const [isOpen, setOpen] = React.useState(false);
 
@@ -47,6 +48,7 @@ export const LayoutDropdown: React.FC<LayoutDropdownProps> = ({ selected, setLay
       id={id}
       isOpen={isOpen}
       onOpenChange={setOpen}
+      popperProps={popperProps}
       toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
         <MenuToggle
           ref={toggleRef}
@@ -59,21 +61,23 @@ export const LayoutDropdown: React.FC<LayoutDropdownProps> = ({ selected, setLay
         </MenuToggle>
       )}
     >
-      {Object.values(LayoutName)
-        .filter(v => v != LayoutName.threeD || isAllowed(Feature.ThreeD))
-        .map(v => (
-          <DropdownItem
-            data-test={v}
-            id={v}
-            key={v}
-            onClick={() => {
-              setOpen(false);
-              setLayout(v);
-            }}
-          >
-            {getLayoutDisplay(v)}
-          </DropdownItem>
-        ))}
+      <DropdownList>
+        {Object.values(LayoutName)
+          .filter(v => v != LayoutName.threeD || isAllowed(Feature.ThreeD))
+          .map(v => (
+            <DropdownItem
+              data-test={v}
+              id={v}
+              key={v}
+              onClick={() => {
+                setOpen(false);
+                setLayout(v);
+              }}
+            >
+              {getLayoutDisplay(v)}
+            </DropdownItem>
+          ))}
+      </DropdownList>
     </Dropdown>
   );
 };

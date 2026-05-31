@@ -94,12 +94,14 @@ export const FiltersDropdown: React.FC<FiltersDropdownProps> = ({
           isVisible={isColumnOpen}
           enableFlip={false}
           position={'top'}
+          appendTo="inline"
         >
           <Dropdown
             data-test="column-filter-dropdown"
             id="column-filter-dropdown"
             isOpen={isColumnOpen}
             isScrollable
+            popperProps={{ appendTo: 'inline' }}
             toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
               <MenuToggle
                 ref={toggleRef}

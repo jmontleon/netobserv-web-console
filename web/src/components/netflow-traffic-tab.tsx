@@ -10,7 +10,6 @@ import {
   Bullseye,
   EmptyState,
   EmptyStateBody,
-  EmptyStateHeader,
   EmptyStateVariant,
   PageSection,
   Spinner
@@ -90,7 +89,7 @@ export const NetflowTrafficTab: React.FC<NetflowTrafficTabProps> = ({ match, obj
       }
     }
 
-    const containers = document.getElementsByClassName('pf-v5-c-tab-content');
+    const containers = document.getElementsByClassName('pf-v6-c-tab-content');
     if (containers.length > 0) {
       setContainerHeight(containers[0].clientHeight);
     }
@@ -288,8 +287,7 @@ export const NetflowTrafficTab: React.FC<NetflowTrafficTabProps> = ({ match, obj
   } else {
     return (
       <PageSection id="pageSection" data-test="tab-page-section">
-        <EmptyState data-test="error-state" variant={EmptyStateVariant.sm}>
-          <EmptyStateHeader titleText={t('Kind not managed')} headingLevel="h2" />
+        <EmptyState data-test="error-state" variant={EmptyStateVariant.sm} titleText={t('Kind not managed')} headingLevel="h2">
           <EmptyStateBody>{obj?.kind}</EmptyStateBody>
         </EmptyState>
       </PageSection>

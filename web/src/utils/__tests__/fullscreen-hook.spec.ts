@@ -16,7 +16,7 @@ describe('useFullScreen', () => {
     document.body.appendChild(sidebar);
 
     masthead = document.createElement('div');
-    masthead.classList.add('pf-v5-c-masthead');
+    masthead.classList.add('pf-v6-c-masthead');
     document.body.appendChild(masthead);
   });
 
@@ -32,10 +32,10 @@ describe('useFullScreen', () => {
     expect(isFullScreen).toBe(false);
   });
 
-  it('should toggle fullscreen and add hidden class to chrome elements', () => {
+  it('should toggle fullscreen and add hidden class to chrome elements', async () => {
     const { result } = renderHook(() => useFullScreen());
 
-    act(() => {
+    await act(async () => {
       const setFullScreen = result.current[1];
       setFullScreen(true);
     });
@@ -46,29 +46,29 @@ describe('useFullScreen', () => {
     expect(masthead.classList.contains('hidden')).toBe(true);
   });
 
-  it('should remove hidden class when exiting fullscreen', () => {
+  it('should remove hidden class when exiting fullscreen', async () => {
     const { result } = renderHook(() => useFullScreen());
 
-    act(() => result.current[1](true));
+    await act(async () => result.current[1](true));
     expect(header.classList.contains('hidden')).toBe(true);
 
-    act(() => result.current[1](false));
+    await act(async () => result.current[1](false));
     expect(header.classList.contains('hidden')).toBe(false);
     expect(sidebar.classList.contains('hidden')).toBe(false);
     expect(masthead.classList.contains('hidden')).toBe(false);
   });
 
-  it('should click nav-toggle when sidebar is expanded', () => {
+  it('should click nav-toggle when sidebar is expanded', async () => {
     const navToggle = document.createElement('button');
     navToggle.id = 'nav-toggle';
     const clickSpy = jest.spyOn(navToggle, 'click');
     document.body.appendChild(navToggle);
 
-    sidebar.classList.add('pf-v5-c-page__sidebar', 'pf-m-expanded');
+    sidebar.classList.add('pf-v6-c-page__sidebar', 'pf-m-expanded');
 
     const { result } = renderHook(() => useFullScreen());
 
-    act(() => result.current[1](true));
+    await act(async () => result.current[1](true));
     expect(clickSpy).toHaveBeenCalled();
 
     navToggle.remove();

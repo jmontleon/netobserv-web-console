@@ -40,7 +40,7 @@ describe('<OverviewPanelsModal />', () => {
       jest.runAllTimers();
     });
 
-    const confirmButton = document.querySelector('.pf-v5-c-button.pf-m-primary') as HTMLElement;
+    const confirmButton = document.querySelector('.pf-v6-c-button.pf-m-primary') as HTMLElement;
     expect(confirmButton).toBeTruthy();
 
     await act(async () => {
@@ -57,17 +57,17 @@ describe('<OverviewPanelsModal />', () => {
     });
 
     await waitFor(() => {
-      expect(screen.getAllByRole('checkbox').length).toBeGreaterThanOrEqual(2);
+      expect(screen.getAllByRole('switch').length).toBeGreaterThanOrEqual(2);
     });
 
-    const checkboxes = screen.getAllByRole('checkbox');
+    const checkboxes = screen.getAllByRole('switch');
     await act(async () => {
       fireEvent.click(checkboxes[0]);
       fireEvent.click(checkboxes[1]);
       jest.runAllTimers();
     });
 
-    const saveButton = document.querySelector('.pf-v5-c-button.pf-m-primary') as HTMLElement;
+    const saveButton = document.querySelector('.pf-v6-c-button.pf-m-primary') as HTMLElement;
     await act(async () => {
       fireEvent.click(saveButton);
       jest.runAllTimers();

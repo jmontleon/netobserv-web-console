@@ -1,4 +1,4 @@
-import { Dropdown, DropdownItem, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
+import { Dropdown, DropdownItem, DropdownList, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Match } from '../../model/flow-query';
@@ -45,32 +45,48 @@ export const MatchDropdown: React.FC<MatchDropdownProps> = ({ allowBidirectional
       id={id}
       isOpen={isOpen}
       onOpenChange={setOpen}
-      toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
-        <MenuToggle
-          ref={toggleRef}
-          data-test={`${id}-dropdown`}
-          id={`${id}-dropdown`}
-          className="match-dropdown"
-          isExpanded={isOpen}
-          onClick={() => setOpen(!isOpen)}
-        >
-          {getMatchDisplay(selected, true)}
-        </MenuToggle>
-      )}
+      popperProps={{ appendTo: 'inline' }}
+      toggle={(toggleRef: React.Ref<MenuToggleElement>) => {
+        const isBidirectionalIcon = selected === 'bidirectional' && allowBidirectional;
+        return isBidirectionalIcon ? (
+          <MenuToggle
+            ref={toggleRef}
+            data-test={`${id}-dropdown`}
+            id={`${id}-dropdown`}
+            className="match-dropdown"
+            isExpanded={isOpen}
+            onClick={() => setOpen(!isOpen)}
+            icon={<BackAndForthIcon size="1.5em" />}
+          />
+        ) : (
+          <MenuToggle
+            ref={toggleRef}
+            data-test={`${id}-dropdown`}
+            id={`${id}-dropdown`}
+            className="match-dropdown"
+            isExpanded={isOpen}
+            onClick={() => setOpen(!isOpen)}
+          >
+            {getMatchDisplay(selected, true)}
+          </MenuToggle>
+        );
+      }}
     >
-      {MatchValues.filter(v => allowBidirectional || v !== 'bidirectional').map(v => (
-        <DropdownItem
-          data-test={v}
-          id={v}
-          key={v}
-          onClick={() => {
-            setOpen(false);
-            setMatch(v);
-          }}
-        >
-          {getMatchDisplay(v)}
-        </DropdownItem>
-      ))}
+      <DropdownList>
+        {MatchValues.filter(v => allowBidirectional || v !== 'bidirectional').map(v => (
+          <DropdownItem
+            data-test={v}
+            id={v}
+            key={v}
+            onClick={() => {
+              setOpen(false);
+              setMatch(v);
+            }}
+          >
+            {getMatchDisplay(v)}
+          </DropdownItem>
+        ))}
+      </DropdownList>
     </Dropdown>
   );
 };

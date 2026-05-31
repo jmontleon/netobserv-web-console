@@ -1,4 +1,4 @@
-import { Button, Text, TextContent, TextVariants } from '@patternfly/react-core';
+import { Button, Content, ContentVariants, ModalBody } from '@patternfly/react-core';
 import { CloseIcon } from '@patternfly/react-icons';
 import React from 'react';
 import Modal from 'react-modal';
@@ -37,10 +37,10 @@ const CustomModal: React.FC<CustomModalProps> = ({
       onRequestClose={() => (onClose ? onClose() : console.error('modal called onClose but is undefined'))}
       overlayClassName="co-overlay"
     >
-      <div className={`modal-content modal-content--no-inner-scroll ${isDarkTheme ? 'dark' : 'light'}`}>
+      <ModalBody className={`modal-content modal-content--no-inner-scroll ${isDarkTheme ? 'dark' : 'light'}`}>
         <div data-test={`${id}-header`} className="modal-header">
-          <TextContent>
-            <Text component={TextVariants.h1}>
+          <Content>
+            <Content component={ContentVariants.h1}>
               {title}
               {onClose && (
                 <Button
@@ -51,12 +51,11 @@ const CustomModal: React.FC<CustomModalProps> = ({
                     onClose();
                   }}
                   variant="plain"
-                >
-                  <CloseIcon />
-                </Button>
+                  icon={<CloseIcon />}
+                />
               )}
-            </Text>
-          </TextContent>
+            </Content>
+          </Content>
           {description && <div className="modal-description">{description}</div>}
         </div>
         {children && (
@@ -69,7 +68,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
             {footer}
           </div>
         )}
-      </div>
+      </ModalBody>
     </Modal>
   ) : (
     <></>

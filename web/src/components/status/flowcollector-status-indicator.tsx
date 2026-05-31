@@ -28,9 +28,8 @@ export const FlowCollectorStatusIndicator: React.FC = () => {
       variant="plain"
       aria-label={t('FlowCollector status')}
       onClick={() => navigate(flowCollectorStatusPath)}
-    >
-      <FlowCollectorStatusIcon status={status} />
-    </Button>
+      icon={<FlowCollectorStatusIcon status={status} />}
+    />
   );
 };
 

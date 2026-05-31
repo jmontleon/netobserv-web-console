@@ -24,7 +24,7 @@ describe('<TimeRangeDropdown />', () => {
       fireEvent.click(container.querySelector('#time-range-dropdown')!);
     });
     await waitFor(() => {
-      expect(document.querySelectorAll('[data-test="time-range"] li').length).toBeGreaterThan(0);
+      expect(document.querySelector('#CUSTOM_TIME_RANGE_KEY')).toBeTruthy();
     });
 
     await act(async () => {

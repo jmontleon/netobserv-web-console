@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { K8sResourceCondition, K8sResourceKind } from '@openshift-console/dynamic-plugin-sdk';
-import { Button, Label, Text, TextVariants, Title } from '@patternfly/react-core';
+import { Button, Content, ContentVariants, Label, Title } from '@patternfly/react-core';
 import {
   BanIcon,
   CheckCircleIcon,
@@ -46,17 +46,17 @@ const stateColor = (state: string | undefined): LabelColor => {
 const StateIcon: FC<{ state: string | undefined }> = ({ state }) => {
   switch (state) {
     case 'Ready':
-      return <CheckCircleIcon color="var(--pf-v5-global--success-color--100)" />;
+      return <CheckCircleIcon color="var(--pf-t--global--color--status--success--default)" />;
     case 'Degraded':
-      return <ExclamationTriangleIcon color="var(--pf-v5-global--warning-color--100)" />;
+      return <ExclamationTriangleIcon color="var(--pf-t--global--color--status--warning--default)" />;
     case 'Failure':
-      return <ExclamationCircleIcon color="var(--pf-v5-global--danger-color--100)" />;
+      return <ExclamationCircleIcon color="var(--pf-t--global--color--status--danger--default)" />;
     case 'InProgress':
-      return <HourglassHalfIcon color="var(--pf-v5-global--info-color--100)" />;
+      return <HourglassHalfIcon color="var(--pf-t--global--color--status--info--default)" />;
     case 'Unused':
-      return <BanIcon color="var(--pf-v5-global--disabled-color--100)" />;
+      return <BanIcon color="var(--pf-t--global--text--color--disabled)" />;
     default:
-      return <UnknownIcon color="var(--pf-v5-global--disabled-color--100)" />;
+      return <UnknownIcon color="var(--pf-t--global--text--color--disabled)" />;
   }
 };
 
@@ -135,7 +135,7 @@ const ComponentStatusTable: FC<{
           ))}
           {unusedComponents.length > 0 && (
             <Tr>
-              <Td colSpan={4} style={{ color: 'var(--pf-v5-global--disabled-color--100)', fontStyle: 'italic' }}>
+              <Td colSpan={4} style={{ color: 'var(--pf-t--global--text--color--disabled)', fontStyle: 'italic' }}>
                 {t('Unused: {{list}}', { list: unusedComponents.map(c => c.name).join(', ') })}
               </Td>
             </Tr>
@@ -160,7 +160,7 @@ export const ResourceStatus: FC<ResourceStatusProps> = ({
   if (!existing) {
     return (
       <>
-        <Text component={TextVariants.p}>{t("{{kind}} resource doesn't exists yet.", { kind })}</Text>
+        <Content component={ContentVariants.p}>{t("{{kind}} resource doesn't exists yet.", { kind })}</Content>
         <Button
           onClick={() => {
             navigate(`/k8s/cluster/${group}~${version}~${kind}/~new/form`);
@@ -251,15 +251,15 @@ export const ResourceStatus: FC<ResourceStatusProps> = ({
               >
                 <Td>
                   {isError ? (
-                    <ExclamationCircleIcon color="var(--pf-v5-global--danger-color--100)" />
+                    <ExclamationCircleIcon color="var(--pf-t--global--color--status--danger--default)" />
                   ) : isWarning ? (
-                    <ExclamationTriangleIcon color="var(--pf-v5-global--warning-color--100)" />
+                    <ExclamationTriangleIcon color="var(--pf-t--global--color--status--warning--default)" />
                   ) : condition.status === 'True' && condition.type !== 'ConfigurationIssue' ? (
-                    <CheckCircleIcon color="var(--pf-v5-global--success-color--100)" />
+                    <CheckCircleIcon color="var(--pf-t--global--color--status--success--default)" />
                   ) : condition.status === 'False' && condition.reason === 'Pending' ? (
-                    <HourglassHalfIcon color="var(--pf-v5-global--info-color--100)" />
+                    <HourglassHalfIcon color="var(--pf-t--global--color--status--info--default)" />
                   ) : (
-                    <UnknownIcon color="var(--pf-v5-global--disabled-color--100)" />
+                    <UnknownIcon color="var(--pf-t--global--text--color--disabled)" />
                   )}{' '}
                   {condition.type}
                 </Td>
@@ -268,9 +268,9 @@ export const ResourceStatus: FC<ResourceStatusProps> = ({
                 <Td
                   style={
                     isWarning
-                      ? { color: 'var(--pf-v5-global--warning-color--200)' }
+                      ? { color: 'var(--pf-t--global--color--status--warning--200)' }
                       : isError
-                      ? { color: 'var(--pf-v5-global--danger-color--100)' }
+                      ? { color: 'var(--pf-t--global--color--status--danger--default)' }
                       : undefined
                   }
                 >

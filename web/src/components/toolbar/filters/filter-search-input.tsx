@@ -77,7 +77,6 @@ export const FilterSearchInput: React.FC<FilterSearchInputProps> = ({
 }) => {
   const { t } = useTranslation('plugin__netobserv-plugin');
 
-  const filterSearchInputContainerRef = React.useRef(null);
   const searchInputRef = React.useRef<HTMLInputElement>(null);
   const popperRef = useOutsideClickEvent(() => {
     // delay this to avoid conflict with onToggle event
@@ -476,15 +475,13 @@ export const FilterSearchInput: React.FC<FilterSearchInputProps> = ({
   }, [submitPending, setSubmitPending, addFilter, value]);
 
   return (
-    <div id="filter-search-input-container" ref={filterSearchInputContainerRef}>
+    <div id="filter-search-input-container">
       <Popper
         trigger={searchInput()}
         triggerRef={searchInputRef}
         popper={popper()}
         popperRef={popperRef}
         isVisible={isPopperOpen || suggestions.length > 0}
-        enableFlip={false}
-        appendTo={filterSearchInputContainerRef.current || undefined}
       />
     </div>
   );

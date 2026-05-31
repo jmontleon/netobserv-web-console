@@ -9,8 +9,8 @@ import {
   PageSection,
   Tab,
   Tabs,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
   Title
 } from '@patternfly/react-core';
 import { QuestionCircleIcon, SyncAltIcon } from '@patternfly/react-icons';
@@ -185,7 +185,7 @@ export const NetworkHealth: React.FC<{}> = ({}) => {
                       <FlexItem>
                         <Flex alignItems={{ default: 'alignItemsCenter' }} spaceItems={{ default: 'spaceItemsSm' }}>
                           <FlexItem>
-                            <Title headingLevel={TextVariants.h1}>{t('Network Health')}</Title>
+                            <Title headingLevel={ContentVariants.h1}>{t('Network Health')}</Title>
                           </FlexItem>
                           <FlexItem>
                             <FlowCollectorStatusIndicator />
@@ -202,7 +202,7 @@ export const NetworkHealth: React.FC<{}> = ({}) => {
                       <FlexItem className="netobserv-refresh-interval-container">
                         <Flex direction={{ default: 'column' }}>
                           <FlexItem className="netobserv-action-title">
-                            <Text component={TextVariants.h4}>{t('Refresh interval')}</Text>
+                            <Content component={ContentVariants.h4}>{t('Refresh interval')}</Content>
                           </FlexItem>
                           <FlexItem flex={{ default: 'flex_1' }}>
                             <RefreshDropdown

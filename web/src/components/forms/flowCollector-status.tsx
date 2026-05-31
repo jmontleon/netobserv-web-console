@@ -7,7 +7,7 @@ import {
   Flex,
   FlexItem,
   PageSection,
-  TextContent,
+  Content,
   Title,
   Tooltip
 } from '@patternfly/react-core';
@@ -59,9 +59,7 @@ export const FlowCollectorStatus: FC<FlowCollectorStatusProps> = () => {
                     </Title>
                   </FlexItem>
                   <FlexItem>
-                    <Button variant="plain" aria-label={t('FlowCollector status')} style={{ cursor: 'default' }}>
-                      <FlowCollectorStatusIcon status={status} />
-                    </Button>
+                    <Button variant="plain" aria-label={t('FlowCollector status')} style={{ cursor: 'default' }} icon={<FlowCollectorStatusIcon status={status} />} />
                   </FlexItem>
                 </Flex>
               </div>
@@ -135,9 +133,9 @@ export const FlowCollectorStatus: FC<FlowCollectorStatusProps> = () => {
               {ctx.loadError && (
                 <Flex direction={{ default: 'column' }}>
                   <FlexItem>
-                    <TextContent>
+                    <Content>
                       {t('An error occured while retreiving FlowCollector: {{error}}', { error: ctx.loadError })}
-                    </TextContent>
+                    </Content>
                   </FlexItem>
                   <FlexItem alignSelf={{ default: 'alignSelfCenter' }}>
                     <Button id="create-flow-collector" onClick={() => navigate(flowCollectorNewPath)}>

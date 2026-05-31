@@ -1,4 +1,4 @@
-import { Dropdown, DropdownItem, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
+import { Dropdown, DropdownItem, DropdownList, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { MetricType } from '../../model/flow-query';
@@ -48,7 +48,7 @@ export const MetricTypeDropdown: React.FC<MetricTypeDropdownProps> = ({
       isOpen={isOpen}
       onOpenChange={setOpen}
       popperProps={{
-        position: 'right'
+        position: 'end'
       }}
       toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
         <MenuToggle
@@ -62,19 +62,21 @@ export const MetricTypeDropdown: React.FC<MetricTypeDropdownProps> = ({
         </MenuToggle>
       )}
     >
-      {allowedTypes.map(v => (
-        <DropdownItem
-          data-test={v}
-          id={v}
-          key={v}
-          onClick={() => {
-            setOpen(false);
-            setMetricType(v);
-          }}
-        >
-          {getMetricDisplay(v)}
-        </DropdownItem>
-      ))}
+      <DropdownList>
+        {allowedTypes.map(v => (
+          <DropdownItem
+            data-test={v}
+            id={v}
+            key={v}
+            onClick={() => {
+              setOpen(false);
+              setMetricType(v);
+            }}
+          >
+            {getMetricDisplay(v)}
+          </DropdownItem>
+        ))}
+      </DropdownList>
     </Dropdown>
   );
 };

@@ -1,4 +1,4 @@
-import { Dropdown, DropdownItem, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
+import { Dropdown, DropdownItem, DropdownList, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlowScope } from '../../model/flow-query';
@@ -20,7 +20,8 @@ export const ScopeDropdown: React.FC<ScopeDropdownProps> = ({ selected, setScope
       data-test={id}
       id={id}
       popperProps={{
-        position: 'right'
+        placement: 'bottom-end',
+        appendTo: 'inline'
       }}
       isOpen={isOpen}
       onOpenChange={setOpen}
@@ -36,19 +37,21 @@ export const ScopeDropdown: React.FC<ScopeDropdownProps> = ({ selected, setScope
         </MenuToggle>
       )}
     >
-      {scopes.map(sc => (
-        <DropdownItem
-          data-test={sc.id}
-          id={sc.id}
-          key={sc.id}
-          onClick={() => {
-            setOpen(false);
-            setScopeType(sc.id);
-          }}
-        >
-          {sc.name}
-        </DropdownItem>
-      ))}
+      <DropdownList>
+        {scopes.map(sc => (
+          <DropdownItem
+            data-test={sc.id}
+            id={sc.id}
+            key={sc.id}
+            onClick={() => {
+              setOpen(false);
+              setScopeType(sc.id);
+            }}
+          >
+            {sc.name}
+          </DropdownItem>
+        ))}
+      </DropdownList>
     </Dropdown>
   );
 };

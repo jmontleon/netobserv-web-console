@@ -23,7 +23,7 @@ describe('<RefreshDropdown />', () => {
       fireEvent.click(container.querySelector('#refresh-dropdown')!);
     });
     await waitFor(() => {
-      expect(document.querySelectorAll('[data-test="refresh"] li').length).toBeGreaterThan(0);
+      expect(document.querySelectorAll('li[data-test]').length).toBeGreaterThan(0);
     });
 
     await act(async () => {

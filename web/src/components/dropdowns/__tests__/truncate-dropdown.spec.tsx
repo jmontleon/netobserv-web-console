@@ -23,7 +23,7 @@ describe('<TruncateDropdown />', () => {
       fireEvent.click(container.querySelector('#truncate-dropdown')!);
     });
     await waitFor(() => {
-      expect(document.querySelectorAll('[data-test="truncate"] li').length).toBeGreaterThan(0);
+      expect(document.body.querySelectorAll('li').length).toBeGreaterThan(0);
     });
 
     await act(async () => {

@@ -4,7 +4,6 @@ import {
   NavItem,
   NavList,
   Page,
-  PageSection,
   PageSidebar,
   PageSidebarBody,
   Tab,
@@ -27,8 +26,6 @@ import NetflowTab from '../components/netflow-traffic-tab';
 import { ContextSingleton } from '../utils/context';
 import Header from './header';
 
-import '@patternfly/patternfly/patternfly-charts-theme-dark.css';
-import '@patternfly/patternfly/patternfly-theme-dark.css';
 import '@patternfly/react-core/dist/styles/base.css';
 import './index.css';
 
@@ -131,7 +128,7 @@ export const App: React.FunctionComponent<{ endUser?: boolean }> = ({ endUser })
 
   const withContext = (content: JSX.Element, name: string) => {
     return (
-      <PageSection id="netobservPageSection" className={`tab ${isDark ? 'dark' : 'light'}`}>
+      <Page id="netobservPageSection" className={`tab ${isDark ? 'dark' : 'light'}`}>
         <div style={{ padding: '1rem' }}>
           <Title headingLevel="h1">{`${name} example`}</Title>
         </div>
@@ -145,14 +142,14 @@ export const App: React.FunctionComponent<{ endUser?: boolean }> = ({ endUser })
             {content}
           </Tab>
         </Tabs>
-      </PageSection>
+      </Page>
     );
   };
 
   return (
     <BrowserRouter>
       <Page
-        header={
+        masthead={
           <Header isDark={isDark} setDark={setDark} isSidebarOpen={isSidebarOpen} onSidebarToggle={onSidebarToggle} />
         }
         sidebar={

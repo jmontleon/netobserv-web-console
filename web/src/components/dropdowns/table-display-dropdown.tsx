@@ -22,7 +22,6 @@ export const TableDisplayDropdown: React.FC<TableDisplayDropdownProps> = ({
   setShowDuplicates
 }) => {
   const { t } = useTranslation('plugin__netobserv-plugin');
-  const containerRef = React.useRef<HTMLDivElement>(null);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const popperRef = React.useRef<HTMLDivElement>(null);
   const [isOpen, setOpen] = React.useState<boolean>(false);
@@ -45,7 +44,7 @@ export const TableDisplayDropdown: React.FC<TableDisplayDropdownProps> = ({
 
   const popper = React.useCallback(() => {
     return (
-      <div id="table-display-popper" ref={popperRef} className="pf-v5-c-menu" role="dialog">
+      <div id="table-display-popper" ref={popperRef} className="pf-v6-c-menu" role="dialog">
         <TableDisplayOptions
           size={size}
           setSize={setSize}
@@ -58,15 +57,13 @@ export const TableDisplayDropdown: React.FC<TableDisplayDropdownProps> = ({
 
   return (
     <div id="display-dropdown-container" data-test="display-dropdown-container" ref={ref}>
-      <div ref={containerRef}>
+      <div>
         <Popper
           trigger={trigger()}
           triggerRef={triggerRef}
           popper={popper()}
           popperRef={popperRef}
           isVisible={isOpen}
-          enableFlip={true}
-          appendTo={containerRef.current || undefined}
         />
       </div>
     </div>

@@ -9,7 +9,8 @@ describe('<LayoutDropdown />', () => {
   const props = {
     selected: LayoutName.cola,
     setLayout: jest.fn(),
-    id: 'layout'
+    id: 'layout',
+    popperProps: { appendTo: 'inline' as const }
   };
 
   it('should render component', async () => {
@@ -24,7 +25,7 @@ describe('<LayoutDropdown />', () => {
       fireEvent.click(container.querySelector('#layout-dropdown')!);
     });
     await waitFor(() => {
-      expect(document.querySelectorAll('[data-test="layout"] li').length).toBeGreaterThan(0);
+      expect(screen.getAllByRole('menuitem').length).toBeGreaterThan(0);
     });
 
     await act(async () => {

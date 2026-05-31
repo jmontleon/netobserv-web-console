@@ -1,4 +1,4 @@
-import { Button, Flex, FlexItem, Tab, Tabs, TabTitleText, Tooltip } from '@patternfly/react-core';
+import { Button, Flex, FlexItem, Tab, TabProps, Tabs, TabTitleText, Tooltip } from '@patternfly/react-core';
 import React, { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNetflowContext } from '../../model/netflow-context';
@@ -30,7 +30,7 @@ export const TabsContainer: React.FC<TabsContainerProps> = props => {
           className={`netflow-traffic-tabs ${isDarkTheme ? 'dark' : 'light'}`}
           usePageInsets
           activeKey={props.selectedViewId}
-          onSelect={(event, eventkey) => props.selectView(eventkey as ViewId)}
+          onSelect={(event: React.MouseEvent<HTMLElement, MouseEvent>, eventkey: TabProps['eventKey']) => props.selectView(eventkey as ViewId)}
           role="region"
         >
           <Tab

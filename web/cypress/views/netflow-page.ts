@@ -54,7 +54,7 @@ export const netflowPage = {
             if ($btn.text() != "Refresh off") {
                 cy.wrap($btn).click({ force: true })
                 // Wait for dropdown menu to be rendered and visible
-                cy.get('.pf-v5-c-menu').should('be.visible')
+                cy.get('.pf-v6-c-menu').should('be.visible')
                 cy.get('[data-test="OFF_KEY"]')
                     .should('be.visible')
                     .click()
@@ -73,7 +73,7 @@ export const netflowPage = {
     selectSourceNS: (project: string) => {
         // verify Source namespace filter
         cy.get(filterSelectors.filterInput).type("src_namespace=" + project + '{enter}')
-        cy.get('#src_namespace-0-toggle > span.pf-v5-c-menu-toggle__text').should('contain.text', `${project}`)
+        cy.get('#src_namespace-0-toggle > span.pf-v6-c-menu-toggle__text').should('contain.text', `${project}`)
     }
 }
 
@@ -136,7 +136,7 @@ export function setupTopologyViewWithNamespaceFilter(namespace?: string) {
     // Add filter for namespace if provided
     if (namespace) {
         cy.get(filterSelectors.filterInput).type("src_namespace=" + namespace + '{enter}')
-        cy.get('#src_namespace-0-toggle > span.pf-v5-c-menu-toggle__text').should('contain.text', `${namespace}`)
+        cy.get('#src_namespace-0-toggle > span.pf-v6-c-menu-toggle__text').should('contain.text', `${namespace}`)
     }
 
     cy.byTestID("show-view-options-button").should('exist').click().then(() => {
@@ -309,7 +309,7 @@ Cypress.Commands.add('checkPanel', (panelName) => {
 Cypress.Commands.add('checkPopItems', (id, names) => {
     for (let i = 0; i < names.length; i++) {
         cy.get(id).contains(names[i])
-            .closest('.pf-v5-c-data-list__item-row').find('.pf-v5-c-data-list__check');
+            .closest('.pf-v6-c-data-list__item-row').find('.pf-v6-c-data-list__check');
     }
 });
 

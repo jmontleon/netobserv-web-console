@@ -1,5 +1,5 @@
 import { K8sResourceKind } from '@openshift-console/dynamic-plugin-sdk';
-import { Button, Text, TextContent, TextVariants } from '@patternfly/react-core';
+import { Button, Content, ContentVariants, ModalBody, ModalFooter, ModalHeader } from '@patternfly/react-core';
 import React, { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '../modals/modal';
@@ -36,11 +36,21 @@ export const ResourceDeleteModal: FC<ResourceDeleteModalProps> = ({ kind, data, 
   return (
     <Modal
       id="delete-modal"
-      title={t('Delete {{kind}} {{name}}?', { kind: kind, name: data.metadata?.name })}
       isOpen={true}
       scrollable={false}
       onClose={onCancel}
-      footer={
+    >
+      <ModalHeader title={t('Delete {{kind}} {{name}}?', { kind: kind, name: data.metadata?.name })} />
+      <ModalBody>
+        <Content>
+          <Content component={ContentVariants.p}>
+            {t('This action cannot be undone.')}
+            <br />
+            {additionalInfo}
+          </Content>
+        </Content>
+      </ModalBody>
+      <ModalFooter>
         <div className="footer">
           <Button
             id="cancel-delete-popup-button"
@@ -61,15 +71,7 @@ export const ResourceDeleteModal: FC<ResourceDeleteModalProps> = ({ kind, data, 
             {t('Delete')}
           </Button>
         </div>
-      }
-    >
-      <TextContent>
-        <Text component={TextVariants.p}>
-          {t('This action cannot be undone.')}
-          <br />
-          {additionalInfo}
-        </Text>
-      </TextContent>
+      </ModalFooter>
     </Modal>
   );
 };
