@@ -1,5 +1,5 @@
 import { K8sResourceKind } from '@openshift-console/dynamic-plugin-sdk';
-import { Button, Content, ContentVariants, ModalBody, ModalFooter, ModalHeader } from '@patternfly/react-core';
+import { Button, Content, ContentVariants, ModalBody, ModalFooter } from '@patternfly/react-core';
 import React, { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import Modal from '../modals/modal';
@@ -36,11 +36,11 @@ export const ResourceDeleteModal: FC<ResourceDeleteModalProps> = ({ kind, data, 
   return (
     <Modal
       id="delete-modal"
+      title={t('Delete {{kind}} {{name}}?', { kind: kind, name: data.metadata?.name })}
       isOpen={true}
       scrollable={false}
       onClose={onCancel}
     >
-      <ModalHeader title={t('Delete {{kind}} {{name}}?', { kind: kind, name: data.metadata?.name })} />
       <ModalBody>
         <Content>
           <Content component={ContentVariants.p}>

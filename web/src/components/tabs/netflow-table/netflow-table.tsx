@@ -1,5 +1,5 @@
 import { Bullseye, Spinner } from '@patternfly/react-core';
-import { SortByDirection, Table, Tbody } from '@patternfly/react-table';
+import { SortByDirection, Table } from '@patternfly/react-table';
 import * as _ from 'lodash';
 import * as React from 'react';
 

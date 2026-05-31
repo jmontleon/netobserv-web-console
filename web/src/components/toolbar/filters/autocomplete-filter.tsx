@@ -212,10 +212,8 @@ export const AutocompleteFilter: React.FC<AutocompleteFilterProps> = ({
             </Menu>
           }
           isVisible={!_.isEmpty(options)}
-          popperProps={{
-            enableFlip: false,
-            appendTo: autocompleteContainerRef.current || undefined
-          }}
+          enableFlip={false}
+          appendTo={autocompleteContainerRef.current || undefined}
         />
       </div>
       <FlexItem>

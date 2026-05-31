@@ -3,14 +3,7 @@ import {
   DataList,
   DataListCell,
   DataListCheck,
-  DataListControl,
-  DataListDragButton,
-  DataListItem,
   DataListItemCells,
-  DataListItemRow,
-  DragDrop,
-  Draggable,
-  Droppable,
   Flex,
   FlexItem,
   Content,
@@ -18,6 +11,7 @@ import {
   ModalBody,
   Tooltip
 } from '@patternfly/react-core';
+import { DragDropSort, DraggableObject } from '@patternfly/react-drag-drop';
 import * as _ from 'lodash';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -26,8 +20,6 @@ import { RecordType } from '../../model/flow-query';
 import { getDefaultOverviewPanels, getOverviewPanelInfo, OverviewPanel } from '../../utils/overview-panels';
 import Modal from './modal';
 import './overview-panels-modal.css';
-
-const PANELS_DRAG_ZONE = 'netobs-overview-panels-modal';
 
 export interface OverviewPanelsModalProps {
   isModalOpen: boolean;
@@ -53,7 +45,6 @@ export const OverviewPanelsModal: React.FC<OverviewPanelsModalProps> = ({
   const [updatedPanels, setUpdatedPanels] = React.useState<OverviewPanel[]>([]);
   const [filterKeys, setFilterKeys] = React.useState<string[]>([]);
   const { t } = useTranslation('plugin__netobserv-plugin');
-  const dragDescriptionId = 'overview-panels-drag-description';
 
   React.useEffect(() => {
     if (isModalOpen) {
@@ -109,45 +100,6 @@ export const OverviewPanelsModal: React.FC<OverviewPanelsModalProps> = ({
       );
     },
     [filterKeys, recordType, t]
-  );
-
-  const onListDrop = React.useCallback(
-    (source: { droppableId: string; index: number }, dest?: { droppableId: string; index: number }) => {
-      if (!dest || source.droppableId !== dest.droppableId) {
-        return false;
-      }
-      const oldIndex = source.index;
-      const newIndex = dest.index;
-      if (oldIndex === newIndex) {
-        return false;
-      }
-      let accepted = false;
-      setUpdatedPanels(prev => {
-        const filtered = prev.filter(p => isFilteredPanel(p));
-        if (oldIndex < 0 || oldIndex >= filtered.length || newIndex < 0 || newIndex >= filtered.length) {
-          return prev;
-        }
-        const reorderedFiltered = [...filtered];
-        const [removed] = reorderedFiltered.splice(oldIndex, 1);
-        reorderedFiltered.splice(newIndex, 0, removed);
-        const next: OverviewPanel[] = [];
-        const fq = [...reorderedFiltered];
-        for (const panel of prev) {
-          if (isFilteredPanel(panel)) {
-            const shifted = fq.shift();
-            if (shifted) {
-              next.push(shifted);
-            }
-          } else {
-            next.push(panel);
-          }
-        }
-        accepted = true;
-        return next;
-      });
-      return accepted;
-    },
-    [isFilteredPanel]
   );
 
   const onCheck = React.useCallback(
@@ -208,6 +160,68 @@ export const OverviewPanelsModal: React.FC<OverviewPanelsModalProps> = ({
   );
 
   const flowOrConversation = recordType === 'flowLog' ? t('flow') : t('conversation');
+
+  const draggableItems: DraggableObject[] = React.useMemo(() => {
+    return filteredPanels().map(panel => {
+      const info = getOverviewPanelInfo(t, panel.id, undefined, flowOrConversation);
+      const rowLabelId = `overview-panel-management-item-${panel.id}`;
+      return {
+        id: panel.id,
+        content: (
+          <>
+            <DataListCheck
+              aria-labelledby={rowLabelId}
+              isChecked={panel.isSelected}
+              id={panel.id}
+              onChange={onCheck}
+              otherControls
+            />
+            <DataListItemCells
+              dataListCells={[
+                <DataListCell key={`data-list-cell-${panel.id}`}>
+                  <label htmlFor={panel.id} id={rowLabelId}>
+                    {info.title}
+                    {info.chartType && <>{' (' + info.chartType + ')'}</>}
+                  </label>
+                </DataListCell>
+              ]}
+            />
+          </>
+        )
+      };
+    });
+  }, [filteredPanels, flowOrConversation, onCheck, t]);
+
+  const onDrop = React.useCallback(
+    (_event: unknown, items: DraggableObject[], oldIndex?: number, newIndex?: number) => {
+      if (oldIndex === undefined || newIndex === undefined || oldIndex === newIndex) {
+        return;
+      }
+      setUpdatedPanels(prev => {
+        const filtered = prev.filter(p => isFilteredPanel(p));
+        if (oldIndex < 0 || oldIndex >= filtered.length || newIndex < 0 || newIndex >= filtered.length) {
+          return prev;
+        }
+        const reorderedFiltered = [...filtered];
+        const [removed] = reorderedFiltered.splice(oldIndex, 1);
+        reorderedFiltered.splice(newIndex, 0, removed);
+        const next: OverviewPanel[] = [];
+        const fq = [...reorderedFiltered];
+        for (const panel of prev) {
+          if (isFilteredPanel(panel)) {
+            const shifted = fq.shift();
+            if (shifted) {
+              next.push(shifted);
+            }
+          } else {
+            next.push(panel);
+          }
+        }
+        return next;
+      });
+    },
+    [isFilteredPanel]
+  );
 
   return (
     <Modal
@@ -282,60 +296,18 @@ export const OverviewPanelsModal: React.FC<OverviewPanelsModalProps> = ({
     >
       <ModalBody>
         <div className="co-m-form-row" id="drag-drop-container-overview">
-          <DragDrop onDrop={onListDrop}>
-            <Droppable hasNoWrapper zone={PANELS_DRAG_ZONE} droppableId="overview-panels-list">
-              <DataList
-                aria-label="Overview panel management"
-                data-test="overview-panel-management"
-                id="overview-panel-management"
-                isCompact
-              >
-                {filteredPanels().map(panel => {
-                  const info = getOverviewPanelInfo(t, panel.id, undefined, flowOrConversation);
-                  const rowLabelId = `overview-panel-management-item-${panel.id}`;
-                  return (
-                    <Draggable key={panel.id} hasNoWrapper>
-                      <DataListItem aria-labelledby={rowLabelId} id={`overview-panel-management-row-${panel.id}`}>
-                        <DataListItemRow>
-                          <DataListControl className="netobserv-data-list-control">
-                            <DataListDragButton
-                              aria-label={t('Reorder panel')}
-                              aria-labelledby={rowLabelId}
-                              aria-describedby={dragDescriptionId}
-                              aria-pressed={false}
-                            />
-                            <DataListCheck
-                              aria-labelledby={rowLabelId}
-                              isChecked={panel.isSelected}
-                              id={panel.id}
-                              onChange={onCheck}
-                              otherControls
-                            />
-                          </DataListControl>
-                          <DataListItemCells
-                            dataListCells={[
-                              <DataListCell key={`data-list-cell-${panel.id}`}>
-                                <label htmlFor={panel.id} id={rowLabelId}>
-                                  {info.title}
-                                  {info.chartType && <>{' (' + info.chartType + ')'}</>}
-                                </label>
-                              </DataListCell>
-                            ]}
-                          />
-                        </DataListItemRow>
-                      </DataListItem>
-                    </Draggable>
-                  );
-                })}
-              </DataList>
-            </Droppable>
-            <div className="pf-v6-screen-reader" id={dragDescriptionId}>
-              {t(
-                // eslint-disable-next-line max-len
-                'Press space or enter to begin dragging, and use the arrow keys to navigate up or down. Press enter to confirm the drag, or any other key to cancel the drag operation.'
-              )}
-            </div>
-          </DragDrop>
+          <DragDropSort
+            items={draggableItems}
+            onDrop={onDrop}
+            variant="DataList"
+          >
+            <DataList
+              aria-label="Overview panel management"
+              data-test="overview-panel-management"
+              id="overview-panel-management"
+              isCompact
+            />
+          </DragDropSort>
         </div>
       </ModalBody>
     </Modal>

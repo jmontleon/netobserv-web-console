@@ -94,7 +94,6 @@ export const FiltersDropdown: React.FC<FiltersDropdownProps> = ({
           isVisible={isColumnOpen}
           enableFlip={false}
           position={'top'}
-          appendTo="inline"
         >
           <Dropdown
             data-test="column-filter-dropdown"

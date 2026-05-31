@@ -3,20 +3,14 @@ import {
   DataList,
   DataListCell,
   DataListCheck,
-  DataListControl,
-  DataListDragButton,
-  DataListItem,
   DataListItemCells,
-  DataListItemRow,
-  DragDrop,
-  Draggable,
-  Droppable,
   Content,
   ContentVariants,
   Flex,
   FlexItem,
   Tooltip
 } from '@patternfly/react-core';
+import { DragDropSort, DraggableObject } from '@patternfly/react-drag-drop';
 import * as _ from 'lodash';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -24,8 +18,6 @@ import { Config } from '../../model/config';
 import { Column, ColumnSizeMap, getDefaultColumns, getFullColumnName } from '../../utils/columns';
 import './columns-modal.css';
 import Modal from './modal';
-
-const COLUMNS_DRAG_ZONE = 'netobs-columns-modal';
 
 export const columnFilterKeys = ['source', 'destination', 'time', 'host', 'namespace', 'owner', 'ip', 'dns'];
 
@@ -52,7 +44,6 @@ export const ColumnsModal: React.FC<ColumnsModalProps> = ({
   const [updatedColumns, setUpdatedColumns] = React.useState<Column[]>([]);
   const [filterKeys, setFilterKeys] = React.useState<string[]>([]);
   const { t } = useTranslation('plugin__netobserv-plugin');
-  const dragDescriptionId = 'columns-drag-description';
 
   React.useEffect(() => {
     if (isModalOpen) {
@@ -83,45 +74,6 @@ export const ColumnsModal: React.FC<ColumnsModalProps> = ({
       )
     );
   }, []);
-
-  const onListDrop = React.useCallback(
-    (source: { droppableId: string; index: number }, dest?: { droppableId: string; index: number }) => {
-      if (!dest || source.droppableId !== dest.droppableId) {
-        return false;
-      }
-      const oldIndex = source.index;
-      const newIndex = dest.index;
-      if (oldIndex === newIndex) {
-        return false;
-      }
-      let accepted = false;
-      setUpdatedColumns(prev => {
-        const filtered = prev.filter(c => isFilteredColumn(c, filterKeys));
-        if (oldIndex < 0 || oldIndex >= filtered.length || newIndex < 0 || newIndex >= filtered.length) {
-          return prev;
-        }
-        const reorderedFiltered = [...filtered];
-        const [removed] = reorderedFiltered.splice(oldIndex, 1);
-        reorderedFiltered.splice(newIndex, 0, removed);
-        const next: Column[] = [];
-        const fq = [...reorderedFiltered];
-        for (const col of prev) {
-          if (isFilteredColumn(col, filterKeys)) {
-            const shifted = fq.shift();
-            if (shifted) {
-              next.push(shifted);
-            }
-          } else {
-            next.push(col);
-          }
-        }
-        accepted = true;
-        return next;
-      });
-      return accepted;
-    },
-    [filterKeys, isFilteredColumn]
-  );
 
   const onCheck = React.useCallback(
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -189,6 +141,66 @@ export const ColumnsModal: React.FC<ColumnsModalProps> = ({
       }
     },
     [filterKeys]
+  );
+
+  const draggableItems: DraggableObject[] = React.useMemo(() => {
+    return filteredColumns().map(column => {
+      const rowLabelId = `table-column-management-item-${column.id}`;
+      return {
+        id: column.id,
+        content: (
+          <>
+            <DataListCheck
+              aria-labelledby={rowLabelId}
+              isChecked={column.isSelected}
+              id={column.id}
+              onChange={onCheck}
+              otherControls
+            />
+            <DataListItemCells
+              dataListCells={[
+                <DataListCell key={`data-list-cell-${column.id}`} className="center">
+                  <label htmlFor={column.id} id={rowLabelId}>
+                    {getFullColumnName(column)}
+                  </label>
+                </DataListCell>
+              ]}
+            />
+          </>
+        )
+      };
+    });
+  }, [filteredColumns, onCheck]);
+
+  const onDrop = React.useCallback(
+    (_event: unknown, items: DraggableObject[], oldIndex?: number, newIndex?: number) => {
+      if (oldIndex === undefined || newIndex === undefined || oldIndex === newIndex) {
+        return;
+      }
+      setUpdatedColumns(prev => {
+        const filtered = prev.filter(c => isFilteredColumn(c, filterKeys));
+        if (oldIndex < 0 || oldIndex >= filtered.length || newIndex < 0 || newIndex >= filtered.length) {
+          return prev;
+        }
+        const reorderedFiltered = [...filtered];
+        const [removed] = reorderedFiltered.splice(oldIndex, 1);
+        reorderedFiltered.splice(newIndex, 0, removed);
+        const next: Column[] = [];
+        const fq = [...reorderedFiltered];
+        for (const col of prev) {
+          if (isFilteredColumn(col, filterKeys)) {
+            const shifted = fq.shift();
+            if (shifted) {
+              next.push(shifted);
+            }
+          } else {
+            next.push(col);
+          }
+        }
+        return next;
+      });
+    },
+    [filterKeys, isFilteredColumn]
   );
 
   return (
@@ -263,59 +275,19 @@ export const ColumnsModal: React.FC<ColumnsModalProps> = ({
       }
     >
       <div className="co-m-form-row" id="drag-drop-container">
-        <DragDrop onDrop={onListDrop}>
-          <Droppable hasNoWrapper zone={COLUMNS_DRAG_ZONE} droppableId="columns-list">
-            <DataList
-              aria-label="Table column management"
-              data-test="table-column-management"
-              id="table-column-management"
-              className="centered-list"
-              isCompact
-            >
-              {filteredColumns().map(column => {
-                const rowLabelId = `table-column-management-item-${column.id}`;
-                return (
-                  <Draggable key={column.id} hasNoWrapper>
-                    <DataListItem aria-labelledby={rowLabelId} id={`table-column-management-row-${column.id}`}>
-                      <DataListItemRow>
-                        <DataListControl className="netobserv-data-list-control">
-                          <DataListDragButton
-                            aria-label={t('Reorder column')}
-                            aria-labelledby={rowLabelId}
-                            aria-describedby={dragDescriptionId}
-                            aria-pressed={false}
-                          />
-                          <DataListCheck
-                            aria-labelledby={rowLabelId}
-                            isChecked={column.isSelected}
-                            id={column.id}
-                            onChange={onCheck}
-                            otherControls
-                          />
-                        </DataListControl>
-                        <DataListItemCells
-                          dataListCells={[
-                            <DataListCell key={`data-list-cell-${column.id}`} className="center">
-                              <label htmlFor={column.id} id={rowLabelId}>
-                                {getFullColumnName(column)}
-                              </label>
-                            </DataListCell>
-                          ]}
-                        />
-                      </DataListItemRow>
-                    </DataListItem>
-                  </Draggable>
-                );
-              })}
-            </DataList>
-          </Droppable>
-          <div className="pf-v6-screen-reader" id={dragDescriptionId}>
-            {t(
-              // eslint-disable-next-line max-len
-              'Press space or enter to begin dragging, and use the arrow keys to navigate up or down. Press enter to confirm the drag, or any other key to cancel the drag operation.'
-            )}
-          </div>
-        </DragDrop>
+        <DragDropSort
+          items={draggableItems}
+          onDrop={onDrop}
+          variant="DataList"
+        >
+          <DataList
+            aria-label="Table column management"
+            data-test="table-column-management"
+            id="table-column-management"
+            className="centered-list"
+            isCompact
+          />
+        </DragDropSort>
       </div>
     </Modal>
   );

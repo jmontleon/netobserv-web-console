@@ -36,7 +36,7 @@ export const ClickableDecorator: React.FC<ClickableDecoratorProps> = ({
         onClick={onClick}
         innerRef={ref}
       />
-      <Tooltip content={tooltip} position={TooltipPosition.right} triggerRef={ref} appendTo="inline" />
+      <Tooltip content={tooltip} position={TooltipPosition.right} triggerRef={ref} />
     </>
   );
 };

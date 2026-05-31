@@ -92,7 +92,6 @@ export const HealthColorSquare: React.FC<HealthColorSquareProps> = ({ item }) =>
 
   return (
     <Tooltip
-      popperProps={{ appendTo: 'inline' }}
       content={
         <>
           {t('Score') + ': ' + valueFormat(rawScore)}

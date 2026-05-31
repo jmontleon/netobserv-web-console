@@ -1,5 +1,4 @@
-import { ChartLegendTooltip } from '@patternfly/react-charts';
-import { createContainer } from '@patternfly/react-charts/victory';
+import { ChartLegendTooltip, createContainer } from '@patternfly/react-charts/victory';
 import React from 'react';
 import { ChartDataPoint, LegendDataItem } from '../../utils/metrics-helper';
 
