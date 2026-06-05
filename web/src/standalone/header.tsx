@@ -3,6 +3,7 @@ import {
   Masthead,
   MastheadBrand,
   MastheadContent,
+  MastheadLogo,
   MastheadMain,
   MastheadToggle,
   PageToggleButton,
@@ -26,9 +27,9 @@ export const Header: React.FunctionComponent<{
     const htmlElement = document.getElementsByTagName('html')[0];
     if (htmlElement) {
       if (isDarkTheme) {
-        htmlElement.classList.add('pf-v5-theme-dark');
+        htmlElement.classList.add('pf-v6-theme-dark');
       } else {
-        htmlElement.classList.remove('pf-v5-theme-dark');
+        htmlElement.classList.remove('pf-v6-theme-dark');
       }
     }
   };
@@ -48,7 +49,9 @@ export const Header: React.FunctionComponent<{
       </MastheadToggle>
       <MastheadMain>
         <MastheadBrand>
-          <Brand src={'/assets/netobserv.svg'} widths={{ default: '40px' }} alt="NetObserv Logo" />
+          <MastheadLogo>
+            <Brand src={'/assets/netobserv.svg'} widths={{ default: '40px' }} alt="NetObserv Logo" />
+          </MastheadLogo>
         </MastheadBrand>
       </MastheadMain>
       <MastheadContent>
@@ -59,7 +62,7 @@ export const Header: React.FunctionComponent<{
                 NetObserv
               </a>
             </ToolbarItem>
-            <ToolbarItem align={{ default: 'alignRight' }}>
+            <ToolbarItem align={{ default: 'alignEnd' }}>
               <ToggleGroup>
                 <ToggleGroupItem text="Light" isSelected={!isDark} onClick={() => onThemeSelect(false)} />
                 <ToggleGroupItem text="Dark" isSelected={isDark} onClick={() => onThemeSelect(true)} />

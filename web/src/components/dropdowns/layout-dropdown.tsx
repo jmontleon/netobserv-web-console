@@ -1,4 +1,4 @@
-import { Dropdown, DropdownItem, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
+import { Dropdown, DropdownItem, DropdownList, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { LayoutName } from '../../model/topology';
@@ -46,6 +46,7 @@ export const LayoutDropdown: React.FC<LayoutDropdownProps> = ({ selected, setLay
       data-test={id}
       id={id}
       isOpen={isOpen}
+      popperProps={{ appendTo: 'inline' }}
       toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
         <MenuToggle
           ref={toggleRef}
@@ -59,21 +60,23 @@ export const LayoutDropdown: React.FC<LayoutDropdownProps> = ({ selected, setLay
         </MenuToggle>
       )}
     >
-      {Object.values(LayoutName)
-        .filter(v => v != LayoutName.threeD || isAllowed(Feature.ThreeD))
-        .map(v => (
-          <DropdownItem
-            data-test={v}
-            id={v}
-            key={v}
-            onClick={() => {
-              setOpen(false);
-              setLayout(v);
-            }}
-          >
-            {getLayoutDisplay(v)}
-          </DropdownItem>
-        ))}
+      <DropdownList>
+        {Object.values(LayoutName)
+          .filter(v => v != LayoutName.threeD || isAllowed(Feature.ThreeD))
+          .map(v => (
+            <DropdownItem
+              data-test={v}
+              id={v}
+              key={v}
+              onClick={() => {
+                setOpen(false);
+                setLayout(v);
+              }}
+            >
+              {getLayoutDisplay(v)}
+            </DropdownItem>
+          ))}
+      </DropdownList>
     </Dropdown>
   );
 };

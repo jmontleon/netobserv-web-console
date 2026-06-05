@@ -95,6 +95,7 @@ export const CompareFilter: React.FC<CompareFilterProps> = ({ value, setValue, c
     <Dropdown
       id="filter-compare"
       isOpen={isOpen}
+      popperProps={{ appendTo: 'inline' }}
       toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
         <MenuToggle
           ref={toggleRef}

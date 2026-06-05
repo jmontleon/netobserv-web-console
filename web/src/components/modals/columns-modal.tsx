@@ -13,9 +13,8 @@ import {
   Droppable,
   Flex,
   FlexItem,
-  Text,
-  TextContent,
-  TextVariants,
+  Content,
+  ContentVariants,
   Tooltip
 } from '@patternfly/react-core';
 import * as _ from 'lodash';
@@ -201,12 +200,10 @@ export const ColumnsModal: React.FC<ColumnsModalProps> = ({
       onClose={onClose}
       description={
         <>
-          <TextContent>
-            <Text component={TextVariants.p}>
-              {t('Selected columns will appear in the table.')}&nbsp;
-              {t('Click and drag the items to reorder the columns in the table.')}
-            </Text>
-          </TextContent>
+          <Content component={ContentVariants.p}>
+            {t('Selected columns will appear in the table.')}&nbsp;
+            {t('Click and drag the items to reorder the columns in the table.')}
+          </Content>
           <Flex className="popup-header-margin">
             <FlexItem flex={{ default: 'flex_4' }}>
               <Flex className="flex-gap">
@@ -219,7 +216,7 @@ export const ColumnsModal: React.FC<ColumnsModalProps> = ({
                         filterKeys.includes(key) ? 'selected' : 'unselected'
                       } buttonless gap pointer`}
                     >
-                      <Text component={TextVariants.p}>{key}</Text>
+                      <Content component={ContentVariants.p}>{key}</Content>
                     </FlexItem>
                   );
                 })}
@@ -310,7 +307,7 @@ export const ColumnsModal: React.FC<ColumnsModalProps> = ({
               })}
             </DataList>
           </Droppable>
-          <div className="pf-v5-screen-reader" id={dragDescriptionId}>
+          <div className="pf-v6-screen-reader" id={dragDescriptionId}>
             {t(
               // eslint-disable-next-line max-len
               'Press space or enter to begin dragging, and use the arrow keys to navigate up or down. Press enter to confirm the drag, or any other key to cancel the drag operation.'

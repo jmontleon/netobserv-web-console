@@ -23,7 +23,7 @@ describe('<MetricDropdown />', () => {
       fireEvent.click(container.querySelector('#metric-dropdown')!);
     });
     await waitFor(() => {
-      expect(document.querySelectorAll('[data-test="metric"] li').length).toBeGreaterThan(0);
+      expect(document.querySelectorAll('[role="menuitem"]').length).toBeGreaterThan(0);
     });
 
     await act(async () => {

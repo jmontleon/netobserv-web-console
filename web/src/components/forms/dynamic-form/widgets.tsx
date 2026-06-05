@@ -3,6 +3,7 @@ import {
   Checkbox,
   Dropdown,
   DropdownItem,
+  DropdownList,
   Flex,
   FlexItem,
   MenuToggle,
@@ -26,7 +27,7 @@ export const TextWidget: React.FC<WidgetProps> = props => {
     <NumberWidget {...props} />
   ) : (
     <span
-      className={classNames('pf-v5-c-form-control', {
+      className={classNames('pf-v6-c-form-control', {
         'pf-m-disabled': disabled,
         'pf-m-readonly': readonly
       })}
@@ -50,7 +51,7 @@ export const NumberWidget: React.FC<WidgetProps> = props => {
   const { value, id, onBlur, onChange, onFocus } = props;
   const numberValue = _.toNumber(value);
   return (
-    <span className="pf-v5-c-form-control">
+    <span className="pf-v6-c-form-control">
       <input
         id={id}
         key={id}
@@ -69,7 +70,7 @@ export const NumberWidget: React.FC<WidgetProps> = props => {
 export const PasswordWidget: React.FC<WidgetProps> = props => {
   const { value = '', id, onBlur, onChange, onFocus } = props;
   return (
-    <span className="pf-v5-c-form-control">
+    <span className="pf-v6-c-form-control">
       <input
         key={id}
         id={id}
@@ -121,11 +122,13 @@ export const SelectWidget: React.FC<WidgetProps> = props => {
         </MenuToggle>
       )}
     >
-      {enumOptions.map(option => (
-        <DropdownItem id={`${id}-${option.value}`} key={option.value} value={option.value}>
-          {option.label}
-        </DropdownItem>
-      ))}
+      <DropdownList>
+        {enumOptions.map(option => (
+          <DropdownItem id={`${id}-${option.value}`} key={option.value} value={option.value}>
+            {option.label}
+          </DropdownItem>
+        ))}
+      </DropdownList>
     </Dropdown>
   );
 };
@@ -136,7 +139,7 @@ export const JSONWidget: React.FC<WidgetProps> = props => {
   const { disabled = false, id, onBlur, onChange, onFocus, readonly = false, value = '{}' } = props;
   return (
     <span
-      className={classNames('pf-v5-c-form-control', {
+      className={classNames('pf-v6-c-form-control', {
         'pf-m-disabled': disabled,
         'pf-m-readonly': readonly
       })}

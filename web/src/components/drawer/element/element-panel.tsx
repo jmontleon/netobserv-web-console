@@ -8,8 +8,8 @@ import {
   Tab,
   Tabs,
   TabTitleText,
-  Text,
-  TextVariants
+  Content,
+  ContentVariants
 } from '@patternfly/react-core';
 import { BaseEdge } from '@patternfly/react-topology';
 import _ from 'lodash';
@@ -93,12 +93,12 @@ export const ElementPanel: React.FC<ElementPanelProps> = ({
 
   const titleContent = React.useCallback(() => {
     if (element instanceof BaseEdge) {
-      return <Text component={TextVariants.h2}>{t('Edge')}</Text>;
+      return <Content component={ContentVariants.h2}>{t('Edge')}</Content>;
     } else {
       if (data && elementName) {
         return <PeerResourceLink peer={data.peer} />;
       }
-      return <Text component={TextVariants.h2}>{t('Unknown')}</Text>;
+      return <Content component={ContentVariants.h2}>{t('Unknown')}</Content>;
     }
   }, [element, elementName, data, t]);
 

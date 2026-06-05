@@ -1,4 +1,4 @@
-import { Badge, MenuToggle, MenuToggleElement, Select, SelectOption } from '@patternfly/react-core';
+import { Badge, MenuToggle, MenuToggleElement, Select, SelectList, SelectOption, SelectOptionProps } from '@patternfly/react-core';
 import _ from 'lodash';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -29,7 +29,8 @@ export const QuickFilters: React.FC<QuickFiltersProps> = ({ quickFilters, active
     setSelectedList(selected);
   }, [quickFilters, activeFilters]);
 
-  const onSelect = (__: unknown, selectedName: string) => {
+  const onSelect = (_event: React.MouseEvent<Element, MouseEvent> | undefined, selectedValue: SelectOptionProps['value']) => {
+    const selectedName = selectedValue as string;
     const selected = quickFilters.find(qf => qf.name === selectedName);
     if (!selected) {
       return;
@@ -69,28 +70,28 @@ export const QuickFilters: React.FC<QuickFiltersProps> = ({ quickFilters, active
         isOpen={isOpen}
         onSelect={onSelect}
         toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
-          <MenuToggle ref={toggleRef} onClick={() => setOpen(!isOpen)} isExpanded={isOpen}>
-            <>
-              <QuickFiltersIcon /> {t('Quick filters')}
-              {selectedList.length > 0 && <Badge isRead>{selectedList.length}</Badge>}
-            </>
+          <MenuToggle ref={toggleRef} onClick={() => setOpen(!isOpen)} isExpanded={isOpen} icon={<QuickFiltersIcon />}>
+            {t('Quick filters')}
+            {selectedList.length > 0 && <Badge isRead>{selectedList.length}</Badge>}
           </MenuToggle>
         )}
         selected={selectedList}
       >
-        {quickFilters.map(qf => {
-          return (
-            <SelectOption
-              hasCheckbox
-              isSelected={selectedList.includes(qf.name)}
-              id={`quick-filter-option-${qf.name}`}
-              key={qf.name}
-              value={qf.name}
-            >
-              {qf.name}
-            </SelectOption>
-          );
-        })}
+        <SelectList>
+          {quickFilters.map(qf => {
+            return (
+              <SelectOption
+                hasCheckbox
+                isSelected={selectedList.includes(qf.name)}
+                id={`quick-filter-option-${qf.name}`}
+                key={qf.name}
+                value={qf.name}
+              >
+                {qf.name}
+              </SelectOption>
+            );
+          })}
+        </SelectList>
       </Select>
     </div>
   );

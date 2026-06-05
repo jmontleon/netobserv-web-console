@@ -27,7 +27,7 @@ describe('<GroupDropdown />', () => {
       fireEvent.click(container.querySelector('#group-dropdown')!);
     });
     await waitFor(() => {
-      expect(document.querySelectorAll('[data-test="group"] li').length).toBeGreaterThan(0);
+      expect(document.querySelectorAll('[role="menu"] li').length).toBeGreaterThan(0);
     });
 
     await act(async () => {

@@ -483,8 +483,6 @@ export const FilterSearchInput: React.FC<FilterSearchInputProps> = ({
         popper={popper()}
         popperRef={popperRef}
         isVisible={isPopperOpen || suggestions.length > 0}
-        enableFlip={false}
-        appendTo={filterSearchInputContainerRef.current || undefined}
       />
     </div>
   );

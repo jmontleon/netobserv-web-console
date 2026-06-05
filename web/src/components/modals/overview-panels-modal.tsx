@@ -1,5 +1,7 @@
 import {
   Button,
+  Content,
+  ContentVariants,
   DataList,
   DataListCell,
   DataListCheck,
@@ -13,9 +15,6 @@ import {
   Droppable,
   Flex,
   FlexItem,
-  Text,
-  TextContent,
-  TextVariants,
   Tooltip
 } from '@patternfly/react-core';
 import * as _ from 'lodash';
@@ -218,12 +217,12 @@ export const OverviewPanelsModal: React.FC<OverviewPanelsModalProps> = ({
       onClose={() => onClose()}
       description={
         <>
-          <TextContent>
-            <Text component={TextVariants.p}>
+          <Content>
+            <Content component={ContentVariants.p}>
               {t('Selected panels will appear in the overview tab.')}&nbsp;
               {t('Click and drag the items to reorder the panels in the overview tab.')}
-            </Text>
-          </TextContent>
+            </Content>
+          </Content>
           <Flex className="popup-header-margin">
             <FlexItem flex={{ default: 'flex_4' }}>
               <Flex className="flex-gap">
@@ -236,7 +235,7 @@ export const OverviewPanelsModal: React.FC<OverviewPanelsModalProps> = ({
                         filterKeys.includes(key) ? 'selected' : 'unselected'
                       } buttonless gap pointer`}
                     >
-                      <Text component={TextVariants.p}>{key}</Text>
+                      <Content component={ContentVariants.p}>{key}</Content>
                     </FlexItem>
                   );
                 })}
@@ -328,7 +327,7 @@ export const OverviewPanelsModal: React.FC<OverviewPanelsModalProps> = ({
               })}
             </DataList>
           </Droppable>
-          <div className="pf-v5-screen-reader" id={dragDescriptionId}>
+          <div className="pf-v6-screen-reader" id={dragDescriptionId}>
             {t(
               // eslint-disable-next-line max-len
               'Press space or enter to begin dragging, and use the arrow keys to navigate up or down. Press enter to confirm the drag, or any other key to cancel the drag operation.'

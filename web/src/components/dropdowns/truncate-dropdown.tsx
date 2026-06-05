@@ -1,4 +1,4 @@
-import { Dropdown, DropdownItem, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
+import { Dropdown, DropdownItem, DropdownList, MenuToggle, MenuToggleElement } from '@patternfly/react-core';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -55,27 +55,30 @@ export const TruncateDropdown: React.FC<TruncateDropdownProps> = ({ selected, se
           {getTruncateDisplay(selected)}
         </MenuToggle>
       )}
+      popperProps={{ appendTo: 'inline' }}
     >
-      {[
-        TruncateLength.OFF,
-        TruncateLength.XS,
-        TruncateLength.S,
-        TruncateLength.M,
-        TruncateLength.L,
-        TruncateLength.XL
-      ].map((v: TruncateLength) => (
-        <DropdownItem
-          data-test={String(v)}
-          id={String(v)}
-          key={v}
-          onClick={() => {
-            setOpen(false);
-            setTruncateLength(v);
-          }}
-        >
-          {getTruncateDisplay(v)}
-        </DropdownItem>
-      ))}
+      <DropdownList>
+        {[
+          TruncateLength.OFF,
+          TruncateLength.XS,
+          TruncateLength.S,
+          TruncateLength.M,
+          TruncateLength.L,
+          TruncateLength.XL
+        ].map((v: TruncateLength) => (
+          <DropdownItem
+            data-test={String(v)}
+            id={String(v)}
+            key={v}
+            onClick={() => {
+              setOpen(false);
+              setTruncateLength(v);
+            }}
+          >
+            {getTruncateDisplay(v)}
+          </DropdownItem>
+        ))}
+      </DropdownList>
     </Dropdown>
   );
 };
