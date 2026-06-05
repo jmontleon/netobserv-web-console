@@ -57,10 +57,10 @@ describe('<OverviewPanelsModal />', () => {
     });
 
     await waitFor(() => {
-      expect(screen.getAllByRole('switch').length).toBeGreaterThanOrEqual(2);
+      expect(screen.getAllByRole('checkbox').length).toBeGreaterThanOrEqual(2);
     });
 
-    const switches = screen.getAllByRole('switch');
+    const switches = screen.getAllByRole('checkbox');
     await act(async () => {
       fireEvent.click(switches[0]);
       fireEvent.click(switches[1]);

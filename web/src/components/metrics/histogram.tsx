@@ -1,5 +1,5 @@
 import { Chart, ChartAxis, ChartBar, ChartStack, ChartThemeColor } from '@patternfly/react-charts/victory';
-import { createContainer } from 'victory';
+import { createContainer } from '@patternfly/react-charts/victory';
 import {
   Bullseye,
   Button,

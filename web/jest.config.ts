@@ -34,7 +34,7 @@ const config: Config = {
     "^.+\\.[t|j]sx?$": "ts-jest"
   },
   transformIgnorePatterns: [
-    "<rootDir>/node_modules/(?!(@patternfly|@openshift-console|@spice-project|d3.*|internmap|delaunator|robust-predicates\\S*?)/.*)"
+    "<rootDir>/node_modules/(?!(@patternfly|@openshift-console|@spice-project|@dnd-kit|d3.*|internmap|delaunator|robust-predicates\\S*?)/.*)"
   ],
   resolver: "ts-jest-resolver"
 };

@@ -30,7 +30,7 @@ export const TableDisplayOptions: React.FC<TableDisplayOptionsProps> = ({
   return (
     <>
       <div className="pf-v6-c-menu__group">
-        <Tooltip content={t('Force table rows to specific sizing.')} appendTo="inline">
+        <Tooltip content={t('Force table rows to specific sizing.')}>
           <div className="pf-v6-c-menu__group-title">
             <Content component={ContentVariants.p}>
               {t('Row size')} <InfoAltIcon />
@@ -61,7 +61,6 @@ export const TableDisplayOptions: React.FC<TableDisplayOptionsProps> = ({
             // eslint-disable-next-line max-len
             'A flow might be reported from both source and destination nodes, making it appear several times. By default, duplicates are merged, but you can show them in order to get more granular data.'
           )}
-          appendTo="inline"
         >
           <div className="pf-v6-c-menu__group-title">
             <Content component={ContentVariants.p}>

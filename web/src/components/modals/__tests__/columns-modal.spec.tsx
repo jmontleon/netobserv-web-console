@@ -56,10 +56,10 @@ describe('<ColumnsModal />', () => {
     });
 
     await waitFor(() => {
-      expect(screen.getAllByRole('switch').length).toBeGreaterThanOrEqual(2);
+      expect(screen.getAllByRole('checkbox').length).toBeGreaterThanOrEqual(2);
     });
 
-    const checkboxes = screen.getAllByRole('switch');
+    const checkboxes = screen.getAllByRole('checkbox');
     await act(async () => {
       fireEvent.click(checkboxes[0]);
       fireEvent.click(checkboxes[1]);

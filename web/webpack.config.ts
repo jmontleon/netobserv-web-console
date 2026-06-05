@@ -23,6 +23,12 @@ module.exports = {
   module: {
     rules: [
       {
+        test: /\.m?js/,
+        resolve: {
+          fullySpecified: false,
+        },
+      },
+      {
         test: /(\.jsx?)|(\.tsx?)$/,
         exclude: /node_modules/,
         use: [

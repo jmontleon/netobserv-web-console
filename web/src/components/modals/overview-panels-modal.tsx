@@ -7,16 +7,13 @@ import {
   DataListCheck,
   DataListControl,
   DataListDragButton,
-  DataListItem,
   DataListItemCells,
   DataListItemRow,
-  DragDrop,
-  Draggable,
-  Droppable,
   Flex,
   FlexItem,
   Tooltip
 } from '@patternfly/react-core';
+import { DragDropSort, DraggableObject } from '@patternfly/react-drag-drop';
 import * as _ from 'lodash';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -25,8 +22,6 @@ import { RecordType } from '../../model/flow-query';
 import { getDefaultOverviewPanels, getOverviewPanelInfo, OverviewPanel } from '../../utils/overview-panels';
 import Modal from './modal';
 import './overview-panels-modal.css';
-
-const PANELS_DRAG_ZONE = 'netobs-overview-panels-modal';
 
 export interface OverviewPanelsModalProps {
   isModalOpen: boolean;
@@ -111,16 +106,10 @@ export const OverviewPanelsModal: React.FC<OverviewPanelsModalProps> = ({
   );
 
   const onListDrop = React.useCallback(
-    (source: { droppableId: string; index: number }, dest?: { droppableId: string; index: number }) => {
-      if (!dest || source.droppableId !== dest.droppableId) {
-        return false;
+    (_event: unknown, _items: DraggableObject[], oldIndex?: number, newIndex?: number) => {
+      if (oldIndex === undefined || newIndex === undefined || oldIndex === newIndex) {
+        return;
       }
-      const oldIndex = source.index;
-      const newIndex = dest.index;
-      if (oldIndex === newIndex) {
-        return false;
-      }
-      let accepted = false;
       setUpdatedPanels(prev => {
         const filtered = prev.filter(p => isFilteredPanel(p));
         if (oldIndex < 0 || oldIndex >= filtered.length || newIndex < 0 || newIndex >= filtered.length) {
@@ -141,10 +130,8 @@ export const OverviewPanelsModal: React.FC<OverviewPanelsModalProps> = ({
             next.push(panel);
           }
         }
-        accepted = true;
         return next;
       });
-      return accepted;
     },
     [isFilteredPanel]
   );
@@ -280,60 +267,59 @@ export const OverviewPanelsModal: React.FC<OverviewPanelsModalProps> = ({
       }
     >
       <div className="co-m-form-row" id="drag-drop-container-overview">
-        <DragDrop onDrop={onListDrop}>
-          <Droppable hasNoWrapper zone={PANELS_DRAG_ZONE} droppableId="overview-panels-list">
-            <DataList
-              aria-label="Overview panel management"
-              data-test="overview-panel-management"
-              id="overview-panel-management"
-              isCompact
-            >
-              {filteredPanels().map(panel => {
-                const info = getOverviewPanelInfo(t, panel.id, undefined, flowOrConversation);
-                const rowLabelId = `overview-panel-management-item-${panel.id}`;
-                return (
-                  <Draggable key={panel.id} hasNoWrapper>
-                    <DataListItem aria-labelledby={rowLabelId} id={`overview-panel-management-row-${panel.id}`}>
-                      <DataListItemRow>
-                        <DataListControl className="netobserv-data-list-control">
-                          <DataListDragButton
-                            aria-label={t('Reorder panel')}
-                            aria-labelledby={rowLabelId}
-                            aria-describedby={dragDescriptionId}
-                            aria-pressed={false}
-                          />
-                          <DataListCheck
-                            aria-labelledby={rowLabelId}
-                            isChecked={panel.isSelected}
-                            id={panel.id}
-                            onChange={onCheck}
-                            otherControls
-                          />
-                        </DataListControl>
-                        <DataListItemCells
-                          dataListCells={[
-                            <DataListCell key={`data-list-cell-${panel.id}`}>
-                              <label htmlFor={panel.id} id={rowLabelId}>
-                                {info.title}
-                                {info.chartType && <>{' (' + info.chartType + ')'}</>}
-                              </label>
-                            </DataListCell>
-                          ]}
-                        />
-                      </DataListItemRow>
-                    </DataListItem>
-                  </Draggable>
-                );
-              })}
-            </DataList>
-          </Droppable>
-          <div className="pf-v6-screen-reader" id={dragDescriptionId}>
-            {t(
-              // eslint-disable-next-line max-len
-              'Press space or enter to begin dragging, and use the arrow keys to navigate up or down. Press enter to confirm the drag, or any other key to cancel the drag operation.'
-            )}
-          </div>
-        </DragDrop>
+        <DragDropSort
+          items={filteredPanels().map(panel => {
+            const info = getOverviewPanelInfo(t, panel.id, undefined, flowOrConversation);
+            const rowLabelId = `overview-panel-management-item-${panel.id}`;
+            return {
+              id: panel.id,
+              content: (
+                <DataListItemRow>
+                  <DataListControl className="netobserv-data-list-control">
+                    <DataListDragButton
+                      aria-label={t('Reorder panel')}
+                      aria-labelledby={rowLabelId}
+                      aria-describedby={dragDescriptionId}
+                      aria-pressed={false}
+                    />
+                    <DataListCheck
+                      aria-labelledby={rowLabelId}
+                      isChecked={panel.isSelected}
+                      id={panel.id}
+                      onChange={onCheck}
+                      otherControls
+                    />
+                  </DataListControl>
+                  <DataListItemCells
+                    dataListCells={[
+                      <DataListCell key={`data-list-cell-${panel.id}`}>
+                        <label htmlFor={panel.id} id={rowLabelId}>
+                          {info.title}
+                          {info.chartType && <>{' (' + info.chartType + ')'}</>}
+                        </label>
+                      </DataListCell>
+                    ]}
+                  />
+                </DataListItemRow>
+              )
+            };
+          })}
+          onDrop={onListDrop}
+          variant="DataList"
+        >
+          <DataList
+            aria-label="Overview panel management"
+            data-test="overview-panel-management"
+            id="overview-panel-management"
+            isCompact
+          />
+        </DragDropSort>
+        <div className="pf-v6-screen-reader" id={dragDescriptionId}>
+          {t(
+            // eslint-disable-next-line max-len
+            'Press space or enter to begin dragging, and use the arrow keys to navigate up or down. Press enter to confirm the drag, or any other key to cancel the drag operation.'
+          )}
+        </div>
       </div>
     </Modal>
   );
